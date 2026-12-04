@@ -1,0 +1,3250 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIVICLEDGER — Municipal Infrastructure & Ward Accountability Monograph</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            beige: {
+              base: '#F4EFE6',
+              card: '#EAE2D3',
+              elevated: '#FAF7F2',
+              border: '#D3C6B0',
+              dark: '#DFD4C0'
+            },
+            ink: {
+              primary: '#1C1B18',
+              secondary: '#5A564E',
+              muted: '#7B7468'
+            },
+            terracotta: {
+              DEFAULT: '#C84B31',
+              dark: '#9F3520',
+              soft: '#EBD3C8'
+            },
+            brass: {
+              DEFAULT: '#B8860B',
+              light: '#DFC47B',
+              soft: '#F1E6C8'
+            },
+            moss: {
+              DEFAULT: '#2D5A43',
+              soft: '#D4E2DA'
+            },
+            ochre: {
+              DEFAULT: '#C98218',
+              soft: '#F2E3C6'
+            }
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            cyber: ['Orbitron', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* =========================================================================
+       ERA: NOW (DEFAULT LUXURIOUS PARCHMENT BEIGE & TERRACOTTA / BRASS / MOSS)
+       ========================================================================= */
+    :root {
+      --bg-primary: #F4EFE6;
+      --bg-secondary: #EAE2D3;
+      --bg-elevated: #FAF7F2;
+      --border-color: #D3C6B0;
+      --ink-primary: #1C1B18;
+      --ink-secondary: #5A564E;
+      --accent-primary: #C84B31;
+      --accent-brass: #B8860B;
+      --accent-moss: #2D5A43;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image:
+        radial-gradient(rgba(28, 27, 24, 0.04) 1px, transparent 0),
+        linear-gradient(to right, rgba(184, 134, 11, 0.08) 1px, transparent 1px);
+      background-size: 26px 26px, 140px 140px;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    ::selection {
+      background-color: #C84B31;
+      color: #FAF7F2;
+    }
+
+    .editorial-surface {
+      background-color: #FAF7F2;
+      border: 1px solid #D3C6B0;
+      box-shadow: 0 2px 0 rgba(28, 27, 24, 0.05), 0 14px 30px -18px rgba(28, 27, 24, 0.14);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
+    }
+
+    .brass-hairline {
+      border-color: rgba(184, 134, 11, 0.38);
+    }
+
+    @keyframes sonarPulse {
+      0% { transform: scale(0.6); opacity: 0.85; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .radar-ping {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: sonarPulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    @keyframes slowCompassSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .compass-ring {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: slowCompassSpin 48s linear infinite;
+    }
+
+    /* =========================================================================
+       SIR QUACKS-A-LOT, ESQ. — CSS 3D CIVIC PIGEON / MUNICIPAL INSPECTOR
+       ========================================================================= */
+    .quacks-stage {
+      perspective: 900px;
+      width: 98px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .quacks-3d-head {
+      width: 80px;
+      height: 84px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease, border-radius 0.4s ease, box-shadow 0.4s ease;
+      border-radius: 34px 34px 24px 24px;
+      background: linear-gradient(145deg, #FAF7F2 0%, #DFD4C0 62%, #B8AA94 100%);
+      border: 2px solid #1C1B18;
+      box-shadow:
+        0 14px 22px -8px rgba(28, 27, 24, 0.38),
+        inset 0 3px 8px rgba(255, 255, 255, 0.88),
+        inset 0 -4px 8px rgba(122, 104, 78, 0.35);
+      cursor: pointer;
+    }
+
+    /* Iridescent Pigeon Neck Collar */
+    .quacks-collar {
+      position: absolute;
+      bottom: -4px;
+      left: 8px;
+      right: 8px;
+      height: 11px;
+      border-radius: 0 0 18px 18px;
+      background: linear-gradient(90deg, #2D5A43, #B8860B, #C84B31);
+      border: 1.5px solid #1C1B18;
+      transform: translateZ(6px);
+    }
+
+    /* Inspector Top-Hat / Cap */
+    .quacks-cap {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      width: 58px;
+      height: 20px;
+      background: linear-gradient(180deg, #1C1B18 0%, #3A362E 100%);
+      border: 2px solid #B8860B;
+      border-radius: 12px 12px 4px 4px;
+      transform: translateX(-50%) translateZ(18px);
+      box-shadow: 0 3px 0 #1C1B18;
+      transition: all 0.4s ease;
+    }
+    .quacks-cap::before {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: -8px;
+      right: -8px;
+      height: 5px;
+      background: #1C1B18;
+      border-bottom: 1.5px solid #B8860B;
+      border-radius: 4px;
+    }
+    .quacks-cap::after {
+      content: 'ESQ';
+      position: absolute;
+      top: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.5px;
+      font-weight: 800;
+      color: #DFC47B;
+      letter-spacing: 0.08em;
+    }
+
+    /* Golden CEO Crown (Unlocked by beating Chadwick Ledgerbot in Interview!) */
+    .quacks-ceo-crown {
+      display: none;
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(24px);
+      font-size: 20px;
+      filter: drop-shadow(0 2px 3px rgba(28, 27, 24, 0.5));
+      animation: crownBob 2.2s ease-in-out infinite;
+      z-index: 25;
+    }
+    body.ceo-unlocked .quacks-ceo-crown {
+      display: block;
+    }
+    @keyframes crownBob {
+      0%, 100% { transform: translateX(-50%) translateZ(24px) translateY(0) rotate(-4deg); }
+      50% { transform: translateX(-50%) translateZ(24px) translateY(-3px) rotate(4deg); }
+    }
+
+    .quacks-face-plate {
+      position: absolute;
+      inset: 10px 7px 10px 7px;
+      background: #F4EFE6;
+      border-radius: 22px 22px 16px 16px;
+      border: 1.5px solid #B8860B;
+      transform: translateZ(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .quacks-brows {
+      position: absolute;
+      top: 7px;
+      width: 50px;
+      display: flex;
+      justify-content: space-between;
+      transform: translateZ(22px);
+      pointer-events: none;
+    }
+    .quacks-brow {
+      width: 18px;
+      height: 3.5px;
+      background: #1C1B18;
+      border-radius: 2px;
+      transition: transform 0.35s ease, background-color 0.35s ease;
+    }
+
+    .quacks-eyes-row {
+      display: flex;
+      gap: 9px;
+      transform: translateZ(15px);
+      margin-top: 1px;
+    }
+    .quacks-eye {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFF8E7, #DFC47B);
+      border: 1.8px solid #1C1B18;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .quacks-pupil {
+      width: 8px;
+      height: 8px;
+      background: #1C1B18;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) translateZ(4px);
+      transition: transform 0.25s ease, background-color 0.3s ease;
+    }
+    .quacks-pupil::after {
+      content: '';
+      width: 2.5px;
+      height: 2.5px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      position: absolute;
+      top: 1px;
+      right: 1px;
+    }
+    .quacks-eyelid {
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #D3C6B0;
+      border-bottom: 1.5px solid #1C1B18;
+      transition: top 0.35s ease;
+      z-index: 3;
+    }
+
+    /* Brass Monocle */
+    .quacks-monocle {
+      position: absolute;
+      right: -4px;
+      top: -4px;
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      border: 2.2px solid #B8860B;
+      box-shadow: 0 0 0 1px #1C1B18, inset 0 0 6px rgba(184, 134, 11, 0.35);
+      transform: translateZ(20px);
+      pointer-events: none;
+    }
+
+    /* Pigeon Beak */
+    .quacks-beak {
+      width: 14px;
+      height: 9px;
+      background: linear-gradient(180deg, #E39B24 0%, #B87209 100%);
+      border: 1.6px solid #1C1B18;
+      clip-path: polygon(10% 0%, 90% 0%, 50% 100%);
+      transform: translateZ(22px);
+      margin-top: 2px;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    /* =========================================================================
+       3D MOOD STATES: HAPPY, BORED, MISSED, ANNOYED, NERVOUS, PANICKING,
+       SCARED, SMUG, NEUTRAL, SAD
+       ========================================================================= */
+    .mood-happy .quacks-3d-head {
+      animation: quacksGentleBounce 3.2s ease-in-out infinite;
+    }
+    .mood-happy .quacks-brow-left { transform: rotate(-6deg) translateY(-1px); }
+    .mood-happy .quacks-brow-right { transform: rotate(6deg) translateY(-1px); }
+
+    .mood-bored .quacks-3d-head {
+      transform: rotateY(-24deg) rotateX(-16deg) rotateZ(-8deg);
+      background: linear-gradient(145deg, #DFD4C0 0%, #B8AD99 100%);
+    }
+    .mood-bored .quacks-eyelid { top: -35%; }
+    .mood-bored .quacks-pupil { transform: translate(-25%, -75%) translateZ(4px); }
+    .mood-bored .quacks-brow-left, .mood-bored .quacks-brow-right { transform: rotate(0deg) translateY(3px); }
+    .mood-bored .quacks-beak { transform: rotate(10deg) scale(0.92); }
+
+    .mood-missed .quacks-3d-head {
+      animation: quacksJoySpin 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: rotateY(14deg) rotateX(10deg) scale(1.06);
+    }
+    .mood-missed .quacks-eye { transform: scale(1.16); }
+    .mood-missed .quacks-brow-left { transform: rotate(-16deg) translateY(-3px); }
+    .mood-missed .quacks-brow-right { transform: rotate(16deg) translateY(-3px); }
+
+    .mood-annoyed .quacks-3d-head {
+      background: linear-gradient(145deg, #EBD3C8 0%, #C84B31 100%);
+      transform: rotateY(22deg) rotateX(8deg);
+      animation: quacksAnnoyedShake 0.45s ease-in-out;
+    }
+    .mood-annoyed .quacks-eyelid { top: -54%; }
+    .mood-annoyed .quacks-brow-left { transform: rotate(24deg) translateY(3px); }
+    .mood-annoyed .quacks-brow-right { transform: rotate(-24deg) translateY(3px); }
+
+    .mood-nervous .quacks-3d-head {
+      transform: rotateY(-12deg) rotateX(6deg);
+      animation: quacksNervousTremble 0.35s infinite alternate;
+    }
+    .mood-nervous .quacks-brow-left { transform: rotate(-18deg) translateY(-2px); }
+    .mood-nervous .quacks-brow-right { transform: rotate(18deg) translateY(-2px); }
+
+    .mood-panicking .quacks-3d-head {
+      background: linear-gradient(145deg, #F2E3C6 0%, #C98218 100%);
+      animation: quacksPanicShake 0.16s infinite;
+    }
+    .mood-panicking .quacks-eye { transform: scale(1.24); }
+    .mood-panicking .quacks-pupil { transform: translate(-50%, -50%) scale(0.65) translateZ(4px); }
+
+    /* Drop 6: SCARED mood when trapped in Hostile Takeover */
+    .mood-scared .quacks-3d-head {
+      background: linear-gradient(145deg, #FFF7ED 0%, #EBD3C8 100%);
+      animation: quacksPanicShake 0.19s infinite;
+    }
+    .mood-scared .quacks-eye { transform: scale(1.28); }
+    .mood-scared .quacks-pupil { transform: translate(-50%, -50%) scale(0.55) translateZ(4px); }
+    .mood-scared .quacks-brow-left { transform: rotate(-22deg) translateY(-4px); }
+    .mood-scared .quacks-brow-right { transform: rotate(22deg) translateY(-4px); }
+
+    /* Drop 8: SMUG mood on form validation roasts */
+    .mood-smug .quacks-3d-head {
+      background: linear-gradient(145deg, #FAF7F2 0%, #DFC47B 100%);
+      transform: rotateY(24deg) rotateX(-6deg) rotateZ(4deg);
+    }
+    .mood-smug .quacks-eyelid { top: -48%; }
+    .mood-smug .quacks-brow-left { transform: rotate(10deg) translateY(2px); }
+    .mood-smug .quacks-brow-right { transform: rotate(-16deg) translateY(-4px); }
+    .mood-smug .quacks-beak { transform: rotate(-12deg) translateX(2px); }
+
+    /* Drop 5: NEUTRAL & SAD moods from feedback average */
+    .mood-neutral .quacks-3d-head {
+      transform: rotateY(4deg) rotateX(0deg);
+    }
+    .mood-neutral .quacks-brow-left, .mood-neutral .quacks-brow-right { transform: rotate(0deg); }
+
+    .mood-sad .quacks-3d-head {
+      background: linear-gradient(145deg, #E2DBD0 0%, #A99E8D 100%);
+      transform: rotateY(-10deg) rotateX(12deg) translateY(3px);
+    }
+    .mood-sad .quacks-eyelid { top: -42%; }
+    .mood-sad .quacks-brow-left { transform: rotate(-16deg) translateY(-2px); }
+    .mood-sad .quacks-brow-right { transform: rotate(16deg) translateY(-2px); }
+    .mood-sad .quacks-beak { transform: rotate(180deg) translateY(-2px); }
+
+    .mood-burst {
+      animation: quacksFlipBurst 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    @keyframes quacksGentleBounce {
+      0%, 100% { transform: rotateY(-8deg) rotateX(4deg) translateY(0px); }
+      50% { transform: rotateY(10deg) rotateX(-3deg) translateY(-4px); }
+    }
+    @keyframes quacksFlipBurst {
+      0% { transform: rotateY(0deg) scale(0.92); }
+      50% { transform: rotateY(190deg) scale(1.1); }
+      100% { transform: rotateY(360deg) scale(1); }
+    }
+    @keyframes quacksJoySpin {
+      0% { transform: rotateY(-360deg) translateY(0); }
+      60% { transform: rotateY(20deg) translateY(-9px); }
+      100% { transform: rotateY(14deg) rotateX(10deg) translateY(0); }
+    }
+    @keyframes quacksAnnoyedShake {
+      0%, 100% { transform: rotateY(22deg) translateX(0); }
+      25% { transform: rotateY(-18deg) translateX(-5px); }
+      50% { transform: rotateY(24deg) translateX(5px); }
+      75% { transform: rotateY(-12deg) translateX(-3px); }
+    }
+    @keyframes quacksNervousTremble {
+      0% { transform: rotateY(-14deg) translateX(-1.5px); }
+      100% { transform: rotateY(-10deg) translateX(1.5px); }
+    }
+    @keyframes quacksPanicShake {
+      0% { transform: rotateY(15deg) translate(-2px, 1px); }
+      50% { transform: rotateY(-15deg) translate(2px, -1px); }
+      100% { transform: rotateY(15deg) translate(-1px, -2px); }
+    }
+
+    .speech-bubble {
+      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .speech-hidden {
+      opacity: 0;
+      transform: translateY(8px) scale(0.95);
+      pointer-events: none;
+    }
+    .speech-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    #runaway-submit-btn {
+      transition: left 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+
+    /* =========================================================================
+       DROP 3: INTERVIEW SHOWDOWN — CHADWICK LEDGERBOT & METER SHAKE
+       ========================================================================= */
+    .chadwick-stage {
+      perspective: 800px;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chadwick-3d-head {
+      width: 76px;
+      height: 82px;
+      background: linear-gradient(155deg, #27272A 0%, #09090B 100%);
+      border: 2px solid #EF4444;
+      clip-path: polygon(18% 0%, 82% 0%, 100% 24%, 88% 92%, 50% 100%, 12% 92%, 0% 24%);
+      transform-style: preserve-3d;
+      transform: rotateY(-16deg) rotateX(6deg);
+      box-shadow: 0 12px 24px rgba(239, 68, 68, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: chadwickHover 3s ease-in-out infinite;
+    }
+    .chadwick-visor {
+      width: 54px;
+      height: 12px;
+      background: linear-gradient(90deg, #991B1B, #EF4444, #991B1B);
+      border-radius: 2px;
+      box-shadow: 0 0 12px #EF4444;
+      position: relative;
+      overflow: hidden;
+    }
+    .chadwick-visor::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -30%;
+      width: 30%;
+      height: 100%;
+      background: #FFFFFF;
+      opacity: 0.7;
+      animation: chadwickScan 1.8s linear infinite;
+    }
+    @keyframes chadwickHover {
+      0%, 100% { transform: rotateY(-16deg) rotateX(6deg) translateY(0); }
+      50% { transform: rotateY(-8deg) rotateX(-4deg) translateY(-4px); }
+    }
+    @keyframes chadwickScan {
+      0% { left: -30%; }
+      100% { left: 110%; }
+    }
+
+    @keyframes meterDamageShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .meter-hit {
+      animation: meterDamageShake 0.4s ease-in-out;
+    }
+
+    /* =========================================================================
+       DROP 6: HOSTILE TAKEOVER — DESTRUCTION & REVERSE RESCUE ANIMATIONS
+       ========================================================================= */
+    @keyframes takeoverShakeTilt {
+      0% { transform: rotate(0deg) translate(0, 0); }
+      25% { transform: rotate(-2.5deg) translate(-5px, 3px); }
+      50% { transform: rotate(3deg) translate(6px, -4px); }
+      75% { transform: rotate(-4.5deg) translate(-4px, 6px); }
+      100% { transform: rotate(-6deg) translate(-6px, 8px); }
+    }
+    @keyframes takeoverCrackDrop {
+      0% { transform: translateY(0) rotate(0deg); }
+      40% { transform: translateY(-8px) rotate(2deg); }
+      100% { transform: translateY(22px) rotate(4.5deg); }
+    }
+    @keyframes takeoverJitter {
+      0%, 100% { transform: translateX(0) skewX(0deg); }
+      25% { transform: translateX(-7px) skewX(-3deg); }
+      75% { transform: translateX(7px) skewX(3deg); }
+    }
+
+    .takeover-active .takeover-target-1 {
+      animation: takeoverShakeTilt 4.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+    }
+    .takeover-active .takeover-target-2 {
+      animation: takeoverCrackDrop 4.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .takeover-active .takeover-target-3 {
+      animation: takeoverJitter 0.45s ease-in-out 10 forwards;
+    }
+    .takeover-active .takeover-target-4 {
+      animation: takeoverShakeTilt 4.8s ease-in-out reverse forwards;
+    }
+    .takeover-active .takeover-target-5 {
+      animation: takeoverCrackDrop 4.8s ease-in-out forwards;
+    }
+
+    /* Reverse rescue play back into place! */
+    .takeover-restoring .takeover-target-1 {
+      animation: takeoverShakeTilt 1.4s ease-in-out reverse forwards;
+    }
+    .takeover-restoring .takeover-target-2 {
+      animation: takeoverCrackDrop 1.4s ease-in-out reverse forwards;
+    }
+    .takeover-restoring .takeover-target-4 {
+      animation: takeoverShakeTilt 1.4s ease-in-out forwards;
+    }
+    .takeover-restoring .takeover-target-5 {
+      animation: takeoverCrackDrop 1.4s ease-in-out reverse forwards;
+    }
+
+    /* Cage overlay around Sir Quacks-a-Lot when trapped */
+    .quacks-cage-bars {
+      display: none;
+      position: absolute;
+      inset: -8px;
+      border: 3px solid #7F1D1D;
+      border-radius: 16px;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 11px,
+        rgba(24, 24, 27, 0.85) 11px,
+        rgba(24, 24, 27, 0.85) 14px
+      );
+      z-index: 30;
+      pointer-events: none;
+    }
+    body.takeover-trapped .quacks-cage-bars {
+      display: block;
+    }
+
+    /* =========================================================================
+       DROP 4: THE TIME MACHINE — 1999, 2010, 2077, NOW
+       ========================================================================= */
+    .era-1999-only, .era-2010-only, .era-2077-only {
+      display: none;
+    }
+
+    /* ERA 1999 */
+    body.era-1999 {
+      font-family: "Comic Sans MS", "Times New Roman", serif !important;
+      background-color: #D8CEBE !important;
+      background-image:
+        linear-gradient(45deg, #C7B9A1 25%, transparent 25%),
+        linear-gradient(-45deg, #C7B9A1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #C7B9A1 75%),
+        linear-gradient(-45deg, transparent 75%, #C7B9A1 75%) !important;
+      background-size: 24px 24px !important;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0px !important;
+      color: #000000 !important;
+    }
+    body.era-1999 .era-1999-only { display: block; }
+    body.era-1999 h1, body.era-1999 h2, body.era-1999 h3, body.era-1999 .font-serif {
+      font-family: "Times New Roman", Georgia, serif !important;
+      letter-spacing: 0 !important;
+    }
+    body.era-1999 .editorial-surface,
+    body.era-1999 header,
+    body.era-1999 footer,
+    body.era-1999 article {
+      background: #E6DFD3 !important;
+      border: 3px outset #FFFFFF !important;
+      border-radius: 0px !important;
+      box-shadow: 4px 4px 0px #4A453D !important;
+    }
+    body.era-1999 button, body.era-1999 a[href="#report-desk"], body.era-1999 a[href="#live-ledger"] {
+      border-radius: 0px !important;
+      border: 3px outset #FAF7F2 !important;
+      font-family: "Courier New", monospace !important;
+      font-weight: bold !important;
+    }
+    body.era-1999 .quacks-3d-head {
+      border-radius: 0px !important;
+      border: 4px solid #000000 !important;
+      box-shadow: 5px 5px 0px #000000 !important;
+      image-rendering: pixelated;
+    }
+    body.era-1999 .quacks-face-plate,
+    body.era-1999 .quacks-eye,
+    body.era-1999 .quacks-cap,
+    body.era-1999 .quacks-monocle {
+      border-radius: 0px !important;
+    }
+    @keyframes blink1999 {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+    .blink-99 { animation: blink1999 1s steps(1, end) infinite; }
+    body.era-1999 #interview-arena-box {
+      background: #C9BFA9 !important;
+      border: 4px ridge #FFFFFF !important;
+      border-radius: 0px !important;
+      color: #000000 !important;
+    }
+    body.era-1999 #interview-arena-box * { border-radius: 0px !important; }
+
+    /* ERA 2010 */
+    body.era-2010 {
+      background: linear-gradient(180deg, #EFE6D5 0%, #DFD1B8 100%) !important;
+      font-family: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif !important;
+    }
+    body.era-2010 .era-2010-only { display: inline-flex; }
+    body.era-2010 .editorial-surface,
+    body.era-2010 article {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F2EAE0 50%, #E6DAC8 100%) !important;
+      border: 1px solid #B5A48B !important;
+      border-radius: 20px !important;
+      box-shadow:
+        0 10px 24px rgba(28, 27, 24, 0.18),
+        inset 0 2px 1px rgba(255, 255, 255, 0.95) !important;
+    }
+    body.era-2010 button,
+    body.era-2010 a[href="#report-desk"],
+    body.era-2010 a[href="#live-ledger"] {
+      border-radius: 9999px !important;
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.12) 49%, rgba(0,0,0,0.08) 51%, rgba(0,0,0,0.18) 100%) !important;
+      box-shadow: 0 4px 10px rgba(28, 27, 24, 0.25), inset 0 1px 1px rgba(255,255,255,0.8) !important;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.25);
+    }
+    body.era-2010 .quacks-3d-head {
+      background: radial-gradient(circle at 30% 20%, #FFFFFF 0%, #F5E6C8 40%, #C7A46B 100%) !important;
+      box-shadow:
+        0 16px 28px rgba(28, 27, 24, 0.4),
+        inset 0 8px 12px rgba(255, 255, 255, 0.95) !important;
+    }
+    body.era-2010 .quacks-3d-head::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 10px;
+      right: 10px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0));
+      transform: translateZ(26px);
+      pointer-events: none;
+    }
+
+    /* ERA 2077 */
+    body.era-2077 {
+      background-color: #07080F !important;
+      color: #E2F8F5 !important;
+      font-family: 'Orbitron', 'JetBrains Mono', monospace !important;
+      background-image:
+        linear-gradient(rgba(0, 245, 212, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 42, 133, 0.07) 1px, transparent 1px) !important;
+      background-size: 36px 36px !important;
+    }
+    body.era-2077 .era-2077-only { display: inline-flex; }
+    body.era-2077 header,
+    body.era-2077 footer,
+    body.era-2077 section {
+      background-color: rgba(11, 14, 26, 0.92) !important;
+      border-color: rgba(0, 245, 212, 0.35) !important;
+    }
+    body.era-2077 .editorial-surface,
+    body.era-2077 article,
+    body.era-2077 input,
+    body.era-2077 select,
+    body.era-2077 textarea {
+      background: rgba(15, 20, 38, 0.92) !important;
+      border: 1px solid #00F5D4 !important;
+      color: #E2F8F5 !important;
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.16), inset 0 0 12px rgba(255, 42, 133, 0.08) !important;
+    }
+    body.era-2077 .text-ink-primary { color: #F0FDFB !important; }
+    body.era-2077 .text-ink-secondary, body.era-2077 .text-ink-muted { color: #8CE8DC !important; }
+    body.era-2077 .text-terracotta { color: #FF2A85 !important; }
+    body.era-2077 .bg-terracotta { background-color: #FF2A85 !important; color: #07080F !important; }
+    body.era-2077 .bg-beige-base, body.era-2077 .bg-beige-card, body.era-2077 .bg-beige-elevated {
+      background-color: #10162B !important;
+    }
+    body.era-2077 .quacks-3d-head {
+      background: linear-gradient(145deg, rgba(0, 245, 212, 0.28), rgba(255, 42, 133, 0.25)) !important;
+      border: 2px solid #00F5D4 !important;
+      box-shadow: 0 0 22px #00F5D4, inset 0 0 14px #FF2A85 !important;
+      backdrop-filter: blur(4px);
+    }
+    body.era-2077 .quacks-face-plate {
+      background: rgba(7, 12, 24, 0.85) !important;
+      border-color: #FF2A85 !important;
+    }
+    body.era-2077 .quacks-eye {
+      background: #00F5D4 !important;
+      box-shadow: 0 0 10px #00F5D4 !important;
+    }
+    body.era-2077 .quacks-monocle {
+      border-color: #FF2A85 !important;
+      box-shadow: 0 0 10px #FF2A85 !important;
+    }
+    body.era-2077 #interview-arena-box {
+      background: #070913 !important;
+      border: 2px solid #FF2A85 !important;
+      box-shadow: 0 0 36px rgba(0, 245, 212, 0.35) !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- =========================================================================
+       DROP 7: THE BOUNCER — CIVIC RIDDLE ENTRANCE GATE
+       ========================================================================= -->
+  <div id="bouncer-gate-overlay" class="fixed inset-0 z-[70] bg-beige-base/98 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="editorial-surface rounded-2xl max-w-xl w-full p-6 sm:p-8 border-2 border-ink-primary space-y-6">
+      <div class="flex items-center justify-between border-b brass-hairline pb-4">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded bg-terracotta text-beige-elevated font-mono text-xs font-bold">DROP 07 • BOUNCER</span>
+          <span class="font-mono text-xs text-ink-secondary">WARD SECURITY CHECKPOINT</span>
+        </div>
+        <span id="bouncer-strikes-badge" class="font-mono text-xs font-bold text-terracotta">STRIKES: 0 / 3</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-5 bg-beige-base border border-beige-border rounded-2xl p-4">
+        <div class="quacks-stage mood-happy shrink-0">
+          <div class="quacks-3d-head">
+            <div class="quacks-collar"></div>
+            <div class="quacks-cap"></div>
+            <div class="quacks-face-plate">
+              <div class="quacks-brows">
+                <div class="quacks-brow quacks-brow-left"></div>
+                <div class="quacks-brow quacks-brow-right"></div>
+              </div>
+              <div class="quacks-eyes-row">
+                <div class="quacks-eye"><div class="quacks-eyelid"></div><div class="quacks-pupil"></div></div>
+                <div class="quacks-eye" style="position:relative;"><div class="quacks-eyelid"></div><div class="quacks-pupil"></div><div class="quacks-monocle"></div></div>
+              </div>
+              <div class="quacks-beak"></div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-1.5 text-center sm:text-left">
+          <span class="font-mono text-xs font-bold text-brass uppercase">Sir Quacks-a-Lot, Esq. Blocks the Door:</span>
+          <p id="bouncer-riddle-question" class="font-serif text-lg sm:text-xl font-semibold text-ink-primary leading-snug">
+            "I have teeth made of asphalt, swallow tires whole on rainy nights, and wait to be reported on CivicLedger. What am I?"
+          </p>
+        </div>
+      </div>
+
+      <form id="bouncer-answer-form" class="space-y-4">
+        <div>
+          <label for="bouncer-input" class="block font-mono text-xs uppercase tracking-wider text-ink-secondary mb-1.5">
+            Your Answer to Pass Inspection
+          </label>
+          <input
+            type="text"
+            id="bouncer-input"
+            autocomplete="off"
+            placeholder="Type your one-word answer..."
+            class="w-full rounded-xl bg-beige-base border border-beige-border px-4 py-3 text-sm font-medium text-ink-primary focus:outline-none focus:border-terracotta"
+          />
+        </div>
+
+        <div id="bouncer-feedback-box" class="min-h-[2.75rem] rounded-xl bg-beige-card border border-beige-border px-4 py-2.5 text-xs sm:text-sm font-medium text-ink-primary flex items-center justify-between gap-2">
+          <span id="bouncer-feedback-text">Halt! No VORTEXGRID™ spies past this brass stanchion.</span>
+          <span id="bouncer-lockout-timer" class="font-mono font-bold text-terracotta shrink-0"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button type="submit" id="bouncer-submit-btn" class="px-6 py-3 rounded-xl bg-terracotta hover:bg-terracotta-dark text-beige-elevated font-semibold text-sm shadow-sm transition-colors">
+            Present Answer →
+          </button>
+          <button type="button" id="bouncer-hint-btn" class="font-mono text-xs underline text-ink-secondary hover:text-ink-primary">
+            Need a civic clue?
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       DROP 6: HOSTILE TAKEOVER RIVAL OVERLAY BANNER (VORTEXGRID™)
+       ========================================================================= -->
+  <div id="takeover-rival-banner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] w-[94vw] max-w-3xl bg-[#11090C] text-[#FAF7F2] border-2 border-terracotta rounded-2xl p-4 sm:p-5 shadow-2xl">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="chadwick-stage shrink-0">
+          <div class="chadwick-3d-head">
+            <div class="chadwick-visor"></div>
+            <div class="w-8 h-1 bg-red-500/70 mt-4 rounded"></div>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-terracotta text-white">HOSTILE TAKEOVER</span>
+            <span class="font-mono text-xs text-red-300 font-bold">VORTEXGRID™ • CHADWICK LEDGERBOT</span>
+          </div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-white leading-tight">
+            "Don't worry, we fixed it."
+          </h3>
+          <p class="text-xs text-red-200/90">
+            Rival Tagline: <em>"CivicLedger counts potholes by hand; VORTEXGRID™ bills citizens in 4K subscription tiers!"</em>
+          </p>
+        </div>
+      </div>
+
+      <!-- Secret Rescue Input & Trigger -->
+      <div class="w-full sm:w-auto flex flex-col items-stretch sm:items-end gap-1.5 shrink-0">
+        <span class="font-mono text-[10px] text-amber-300">
+          Rescue Trick: Type <code class="bg-black/60 px-1.5 py-0.5 rounded">QUACKFREE</code>, press <code class="bg-black/60 px-1.5 py-0.5 rounded">Ctrl+Shift+R</code>, or click the secret manhole!
+        </span>
+        <div class="flex items-center gap-1.5">
+          <input
+            type="text"
+            id="rescue-code-input"
+            placeholder="Type QUACKFREE..."
+            class="px-3 py-1.5 rounded-lg bg-black/60 border border-amber-400/60 text-xs font-mono text-amber-200 placeholder:text-red-300/50 focus:outline-none"
+          />
+          <button type="button" id="rescue-submit-btn" class="px-3 py-1.5 rounded-lg bg-moss hover:bg-emerald-700 text-white font-mono text-xs font-bold">
+            Rescue!
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ERA 1999 RETRO MARQUEE & VISITOR COUNTER
+       ========================================================================= -->
+  <div class="era-1999-only bg-[#C84B31] text-[#FAF7F2] border-b-2 border-black py-1 px-3 text-xs font-mono">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <marquee behavior="scroll" direction="left" scrollamount="5" class="flex-1 font-bold">
+        *** WELCOME TO CIVICLEDGER ONLINE 1999 *** REPORT POTHOLES &amp; BROKEN LAMPS OVER 56K MODEM *** SIR QUACKS-A-LOT, ESQ. APPROVES THIS PAGE ***
+      </marquee>
+      <div class="bg-black text-[#DFC47B] px-2 py-0.5 border border-white shrink-0">
+        You are visitor #<span id="visitor-counter-99">000042</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       HEADER & NAVIGATION
+       ========================================================================= -->
+  <header class="takeover-target-1 border-b border-beige-border bg-beige-elevated/95 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Brand Identity + Secret Brass Manhole Rescue Trigger (Drop 6) -->
+      <div class="flex items-center gap-3.5">
+        <button
+          type="button"
+          id="secret-manhole-btn"
+          title="Secret Civic Manhole Seal (Rescue Trick)"
+          class="w-10 h-10 rounded-lg bg-ink-primary text-beige-elevated flex flex-col items-center justify-center border border-brass shadow-sm hover:scale-105 transition-transform"
+        >
+          <span class="font-serif font-bold text-base leading-none tracking-tight text-brass-light">CL</span>
+          <span class="font-mono text-[8px] tracking-widest text-beige-card mt-0.5">WARD</span>
+        </button>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-ink-primary leading-none">CIVICLEDGER</span>
+            <span class="era-1999-only blink-99 bg-terracotta text-white text-[10px] px-1.5 py-0.5 font-mono">NEW!</span>
+            <span class="era-2010-only items-center px-2 py-0.5 text-[10px] font-bold bg-terracotta text-white">Web 2.0 BETA!</span>
+            <span class="era-2077-only items-center px-2 py-0.5 text-[10px] font-bold border border-[#00F5D4] text-[#00F5D4]">SYS.v77</span>
+          </div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-secondary block mt-0.5">
+            Municipal Monograph &amp; Public Works Gazette
+          </span>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-ink-secondary">
+        <a href="#ward-radar" class="hover:text-terracotta transition-colors">Ward Radar</a>
+        <a href="#report-desk" class="hover:text-terracotta transition-colors">Dispatch Desk</a>
+        <a href="#live-ledger" class="hover:text-terracotta transition-colors">Public Docket</a>
+        <a href="#feedback-ledger" class="hover:text-terracotta transition-colors">Feedback Ledger</a>
+        <button type="button" id="nav-open-interview-btn" class="inline-flex items-center gap-1.5 font-semibold text-terracotta hover:text-terracotta-dark transition-colors">
+          <span>⚔️ Interview Showdown</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls: Demo Takeover / Bouncer + CEO Badge + CTA -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="demo-takeover-btn" class="px-2.5 py-2 rounded-lg bg-beige-card hover:bg-terracotta hover:text-beige-elevated border border-beige-border font-mono text-[11px] font-semibold text-ink-primary transition-colors">
+          ⚡ Takeover Demo
+        </button>
+        <button type="button" id="reopen-bouncer-btn" class="hidden sm:inline-flex px-2.5 py-2 rounded-lg bg-beige-card hover:bg-beige-dark border border-beige-border font-mono text-[11px] font-semibold text-ink-primary transition-colors">
+          🚧 Bouncer
+        </button>
+        <div id="ceo-header-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brass-soft border border-brass font-mono text-[11px] font-bold text-ink-primary">
+          <span>👑 CEO &amp; EMPLOYEE OF THE MONTH</span>
+        </div>
+        <a href="#report-desk" class="px-4 py-2 rounded-lg bg-terracotta hover:bg-terracotta-dark text-beige-elevated font-semibold text-xs sm:text-sm tracking-wide transition-all shadow-sm">
+          + File Issue
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- =========================================================================
+         FIRST PAGE HERO: CUSTOM ARCHITECTURAL WARD RADAR & LIVE DISPATCH LEDGER
+         (Zero generic stock photos!)
+         ========================================================================= -->
+    <section class="takeover-target-2 border-b border-beige-border relative overflow-hidden">
+      <div class="border-b border-beige-border/70 bg-beige-card/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-ink-secondary">
+          <span>VOL. CIV • ISSUE NO. 412 • ARCHITECTURAL WARD LEDGER</span>
+          <span class="hidden sm:inline">SIR QUACKS-A-LOT, ESQ. PATROL ACTIVE • ZERO UNREPORTED CRATERS</span>
+          <span id="live-ledger-clock" class="text-terracotta font-semibold">DISPATCH ACTIVE</span>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Left Editorial Typography & Telemetry -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-beige-elevated border brass-hairline text-xs font-mono uppercase tracking-wider text-ink-primary shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              <span>Citizen-Audited Municipal Infrastructure</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.55rem] font-semibold text-ink-primary leading-[1.06] tracking-tight">
+              Precision stewardship for <span class="italic font-normal text-terracotta">every pothole, lamp &amp; bin.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-xl">
+              Report roadway craters, broken streetlights, overflowing bins, water mains, and sidewalk cracks with severity 1–5. Rally neighborhood upvotes and track every repair from <strong class="text-ink-primary font-semibold">Reported</strong> to <strong class="text-moss font-semibold">Fixed</strong>.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a href="#report-desk" class="px-6 py-3.5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-beige-elevated font-semibold text-sm tracking-wide transition-all shadow-sm inline-flex items-center gap-2.5">
+                <span>Report an Issue</span>
+                <span aria-hidden="true">→</span>
+              </a>
+
+              <button type="button" id="hero-interview-cta" class="px-5 py-3.5 rounded-xl bg-ink-primary hover:bg-brass text-beige-elevated font-semibold text-sm tracking-wide transition-all shadow-sm inline-flex items-center gap-2">
+                <span>⚔️ Hire or Fire Showdown</span>
+              </button>
+            </div>
+
+            <!-- Telemetry Strip -->
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t brass-hairline">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink-muted block">Active Issues</span>
+                <span id="hero-stat-open" class="font-serif text-3xl font-bold text-ink-primary">05</span>
+                <span class="text-[11px] text-terracotta font-mono block">In public docket</span>
+              </div>
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink-muted block">Avg Severity</span>
+                <span id="hero-stat-sev" class="font-serif text-3xl font-bold text-ink-primary">3.6</span>
+                <span class="text-[11px] text-brass font-mono block">Scale 1.0 – 5.0</span>
+              </div>
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink-muted block">Verified Fixed</span>
+                <span id="hero-stat-fixed" class="font-serif text-3xl font-bold text-moss">01</span>
+                <span class="text-[11px] text-moss font-mono block">Completed work</span>
+              </div>
+            </div>
+
+            <!-- Copyable Ledger Reference -->
+            <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono text-ink-secondary bg-beige-card/80 border border-beige-border rounded-xl px-3.5 py-2.5 w-fit">
+              <span class="text-ink-muted">AUDIT CODE:</span>
+              <code id="docket-seal-code" class="text-ink-primary font-semibold select-all">CL-WARD04-QUACKS-2026</code>
+              <button type="button" id="copy-seal-btn" class="text-terracotta underline font-semibold hover:text-terracotta-dark">Copy Code</button>
+            </div>
+          </div>
+
+          <!-- Right Bespoke Architectural Ward Radar & Live Dispatch Readout -->
+          <div class="lg:col-span-6">
+            <div class="editorial-surface rounded-2xl p-5 sm:p-7 relative overflow-hidden">
+              <div class="flex items-center justify-between border-b brass-hairline pb-3.5 mb-4">
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-brass font-bold block">PLATE I • ARCHITECTURAL WARD RADAR</span>
+                  <h2 class="font-serif text-xl font-semibold text-ink-primary">Interactive Sector Defect Cartography</h2>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-beige-card border border-beige-border text-ink-primary">
+                  Select a pin
+                </span>
+              </div>
+
+              <!-- Custom Architectural SVG Blueprint (Hover triggers Sir Quacks-a-Lot image scan commentary) -->
+              <div id="ward-radar" class="mascot-watch-img relative rounded-xl border border-beige-border bg-[#EFE8DA] overflow-hidden" data-img-label="Plate I Architectural Ward Radar">
+                <svg id="civic-ward-svg" viewBox="0 0 640 390" class="w-full h-auto block select-none" role="img" aria-label="Architectural Ward Radar Blueprint">
+                  <defs>
+                    <pattern id="archMinor" width="16" height="16" patternUnits="userSpaceOnUse">
+                      <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#E1D6C3" stroke-width="0.7"/>
+                    </pattern>
+                    <pattern id="archMajor" width="80" height="80" patternUnits="userSpaceOnUse">
+                      <rect width="80" height="80" fill="url(#archMinor)"/>
+                      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#CBBCA2" stroke-width="1.1"/>
+                    </pattern>
+                  </defs>
+                  <rect width="640" height="390" fill="url(#archMajor)" />
+
+                  <g transform="translate(320, 195)">
+                    <circle r="165" fill="none" stroke="#B8860B" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 4" class="compass-ring"/>
+                    <circle r="115" fill="none" stroke="#B8860B" stroke-opacity="0.24" stroke-width="1"/>
+                    <circle r="65" fill="none" stroke="#C84B31" stroke-opacity="0.22" stroke-width="1"/>
+                    <line x1="-180" y1="0" x2="180" y2="0" stroke="#B8860B" stroke-opacity="0.22" stroke-width="1"/>
+                    <line x1="0" y1="-180" x2="0" y2="180" stroke="#B8860B" stroke-opacity="0.22" stroke-width="1"/>
+                  </g>
+
+                  <rect x="36" y="34" width="165" height="115" rx="6" fill="#E5DBC8" stroke="#BBA98C" stroke-width="1.2"/>
+                  <text x="50" y="56" font-family="Playfair Display, serif" font-size="12" fill="#4A453D" font-weight="600">Ward 01 • Old Market</text>
+
+                  <rect x="438" y="34" width="166" height="115" rx="6" fill="#E5DBC8" stroke="#BBA98C" stroke-width="1.2"/>
+                  <text x="452" y="56" font-family="Playfair Display, serif" font-size="12" fill="#4A453D" font-weight="600">Ward 02 • Foundry Row</text>
+
+                  <rect x="225" y="232" width="190" height="124" rx="6" fill="#DCE3D5" stroke="#A6B59B" stroke-width="1.2"/>
+                  <text x="240" y="254" font-family="Playfair Display, serif" font-size="12" fill="#2D5A43" font-weight="600">Ward 04 • Cedar Commons</text>
+
+                  <path d="M 0 195 L 640 195" stroke="#FAF7F2" stroke-width="20"/>
+                  <path d="M 0 195 L 640 195" stroke="#B8860B" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="6 5"/>
+                  <text x="24" y="198" font-family="JetBrains Mono, monospace" font-size="9" fill="#5A564E" font-weight="600">GRAND FOUNDRY AVENUE</text>
+
+                  <path d="M 212 0 L 212 390" stroke="#FAF7F2" stroke-width="16"/>
+                  <path d="M 426 0 L 426 390" stroke="#FAF7F2" stroke-width="16"/>
+
+                  <g id="svg-pins-layer"></g>
+                </svg>
+              </div>
+
+              <!-- Selected Pin Readout -->
+              <div class="mt-4 rounded-xl bg-beige-base border border-beige-border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span id="radar-pin-id" class="font-mono text-xs font-bold text-terracotta">CL-2026-1042</span>
+                    <span id="radar-pin-status" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-terracotta-soft text-terracotta-dark border border-terracotta/30">REPORTED</span>
+                  </div>
+                  <h3 id="radar-pin-title" class="font-serif text-base font-semibold text-ink-primary">Deep Axle-Breaker Crater near North Arch</h3>
+                  <p id="radar-pin-meta" class="font-mono text-[11px] text-ink-secondary">📍 Foundry Blvd &amp; 4th Cross • Severity 5/5</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" id="radar-upvote-btn" class="px-3 py-2 rounded-lg bg-beige-card hover:bg-beige-dark border border-beige-border font-mono text-xs font-semibold text-ink-primary transition-colors">
+                    ▲ <span id="radar-pin-votes">42</span>
+                  </button>
+                  <button type="button" id="radar-advance-btn" class="px-3 py-2 rounded-lg bg-ink-primary hover:bg-terracotta text-beige-elevated font-mono text-xs font-semibold transition-colors">
+                    Next Stage →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         DROP 3 BANNER: HIRE OR FIRE — INTERVIEW SHOWDOWN (VS. VORTEXGRID™)
+         ========================================================================= -->
+    <section class="takeover-target-3 border-b border-beige-border bg-beige-card/70 py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="editorial-surface rounded-2xl p-6 sm:p-7 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border-l-4 border-l-terracotta">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-[11px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded bg-terracotta text-beige-elevated">DROP 03 • HIRE OR FIRE</span>
+              <span class="font-mono text-xs text-ink-secondary">Record: <strong id="banner-win-loss" class="text-ink-primary">0W - 0L</strong></span>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink-primary">
+              Sir Quacks-a-Lot, Esq. vs. <span class="text-terracotta">Chadwick Ledgerbot (VORTEXGRID™)</span>
+            </h2>
+            <p class="text-sm text-ink-secondary">
+              Rival conglomerate <strong>VORTEXGRID™</strong> is interviewing our monocled pigeon! Pick Witty (-25 Patience), Safe (-10 Patience), or Cringe (-20 Confidence) replies in 10s, trigger a <strong>3x Witty Combo</strong>, unlock the <strong>Counter-Question</strong> super move, and win the <strong>Golden CEO Crown</strong>.
+            </p>
+          </div>
+          <button type="button" id="banner-launch-interview" class="px-6 py-3.5 rounded-xl bg-ink-primary hover:bg-terracotta text-beige-elevated font-semibold text-sm tracking-wide transition-all shadow-md shrink-0">
+            Start Showdown ⚔️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         REPORT ISSUE FORM (DROP 1 RUNAWAY BUTTON + DROP 8 ROAST MY FORM)
+         ========================================================================= -->
+    <section id="report-desk" class="py-14 border-b border-beige-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-[0.2em] text-brass font-bold">SECTION I • ISSUE REPORTING</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink-primary mt-1">Report a Street Issue</h2>
+            </div>
+
+            <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+              Submit potholes, broken streetlights, overflowing bins, water mains, or sidewalk cracks with location, severity (1–5), and contact/inspection date. Sir Quacks-a-Lot roasts sloppy entries in <strong class="text-ink-primary">SMUG</strong> mood and gives clear fixes!
+            </p>
+
+            <div class="mascot-watch-img editorial-surface rounded-2xl p-5 space-y-3" data-img-label="Severity Calibration Card">
+              <span class="font-mono text-xs uppercase tracking-wider font-bold text-ink-primary block border-b brass-hairline pb-2">Severity Scale (1–5)</span>
+              <p class="text-xs text-ink-secondary leading-relaxed">
+                <strong>5:</strong> Immediate hazard (deep crater, downed wire, burst main).<br/>
+                <strong>3–4:</strong> Broken lamp, overflowing bin, cracked slab.<br/>
+                <strong>1–2:</strong> Minor wear needing scheduled audit.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="civic-report-form" novalidate class="editorial-surface rounded-2xl p-6 sm:p-8 space-y-5">
+              <div class="flex items-center justify-between border-b brass-hairline pb-4">
+                <span class="font-serif text-xl font-semibold text-ink-primary">New Civic Issue Report</span>
+                <span class="font-mono text-xs text-brass font-semibold">ROAST AUDIT ACTIVE</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="issue-type" class="block font-mono text-xs uppercase tracking-wider text-ink-secondary mb-1.5">Issue Type</label>
+                  <select id="issue-type" class="w-full rounded-xl bg-beige-base border border-beige-border px-3.5 py-2.5 text-sm text-ink-primary font-medium focus:outline-none focus:border-terracotta">
+                    <option value="Pothole">Pothole</option>
+                    <option value="Broken Streetlight">Broken Streetlight</option>
+                    <option value="Overflowing Bin">Overflowing Bin</option>
+                    <option value="Water Main">Water Main</option>
+                    <option value="Sidewalk Crack">Sidewalk Crack</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="issue-severity" class="block font-mono text-xs uppercase tracking-wider text-ink-secondary mb-1.5">Severity (1 – 5)</label>
+                  <input type="number" id="issue-severity" min="1" max="5" value="4" class="w-full rounded-xl bg-beige-base border border-beige-border px-3.5 py-2.5 text-sm text-ink-primary font-mono font-bold focus:outline-none focus:border-terracotta" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="issue-location" class="block font-mono text-xs uppercase tracking-wider text-ink-secondary mb-1.5">Location / Street</label>
+                  <input type="text" id="issue-location" placeholder="e.g., Foundry Blvd & 4th Cross" class="w-full rounded-xl bg-beige-base border border-beige-border px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-terracotta" />
+                </div>
+
+                <div>
+                  <label for="issue-date" class="block font-mono text-xs uppercase tracking-wider text-ink-secondary mb-1.5">Observed Date (Today or Later)</label>
+                  <input type="date" id="issue-date" class="w-full rounded-xl bg-beige-base border border-beige-border px-3.5 py-2.5 text-sm text-ink-primary font-mono focus:outline-none focus:border-terracotta" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="issue-title" class="block font-mono text-xs uppercase tracking-wider text-ink-secondary mb-1.5">Short Headline (Min 6 chars)</label>
+                  <input type="text" id="issue-title" placeholder="e.g., Flickering lamp outside bakery" class="w-full rounded-xl bg-beige-base border border-beige-border px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-terracotta" />
+                </div>
+
+                <div>
+                  <label for="issue-contact" class="block font-mono text-xs uppercase tracking-wider text-ink-secondary mb-1.5">Citizen Email (For Receipt)</label>
+                  <input type="text" id="issue-contact" placeholder="citizen@ward4.org" class="w-full rounded-xl bg-beige-base border border-beige-border px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-terracotta" />
+                </div>
+              </div>
+
+              <!-- DROP 8 ROAST BANNER -->
+              <div id="form-roast-banner" class="hidden rounded-xl p-3.5 bg-terracotta-soft border border-terracotta text-ink-primary text-xs sm:text-sm font-medium"></div>
+
+              <!-- DROP 1 RUNAWAY SUBMIT BUTTON -->
+              <div class="pt-1">
+                <div class="flex items-center justify-between text-[11px] font-mono text-ink-muted mb-1.5">
+                  <span>COMMITMENT-TEST SUBMIT BUTTON</span>
+                  <span id="runaway-hint-text">Keyboard Tab + Enter always works</span>
+                </div>
+                <div id="runaway-arena" class="relative w-full h-24 rounded-xl bg-beige-card/70 border border-dashed brass-hairline p-3 overflow-hidden">
+                  <button
+                    type="submit"
+                    id="runaway-submit-btn"
+                    style="left: 14px; top: 22px;"
+                    class="absolute px-6 py-3 rounded-xl bg-terracotta hover:bg-terracotta-dark text-beige-elevated font-semibold text-sm shadow-md whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-ink-primary"
+                  >
+                    Submit Report →
+                  </button>
+                </div>
+              </div>
+
+              <div id="form-success-toast" class="hidden rounded-xl p-3.5 bg-moss-soft border border-moss text-moss font-medium text-sm">
+                <span id="form-success-msg">Report filed!</span>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         LIVE CIVIC ISSUE BOARD (UPVOTE + STATUS TRACKER: REPORTED -> FIXED)
+         ========================================================================= -->
+    <section id="live-ledger" class="takeover-target-4 py-14 border-b border-beige-border bg-beige-base">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-brass font-bold">SECTION II • PUBLIC ISSUE BOARD</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink-primary mt-1">Upvote Reports &amp; Track Repair Status</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <input type="search" id="ledger-search" placeholder="Search street, ID, or issue..." class="rounded-xl bg-beige-elevated border border-beige-border px-3.5 py-2 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-terracotta w-full sm:w-56" />
+            <select id="filter-category" aria-label="Filter by type" class="rounded-xl bg-beige-elevated border border-beige-border px-3 py-2 text-xs font-mono text-ink-primary">
+              <option value="ALL">All Issue Types</option>
+              <option value="Pothole">Pothole</option>
+              <option value="Broken Streetlight">Broken Streetlight</option>
+              <option value="Overflowing Bin">Overflowing Bin</option>
+              <option value="Water Main">Water Main</option>
+              <option value="Sidewalk Crack">Sidewalk Crack</option>
+            </select>
+            <select id="filter-status" aria-label="Filter by status" class="rounded-xl bg-beige-elevated border border-beige-border px-3 py-2 text-xs font-mono text-ink-primary">
+              <option value="ALL">All Statuses</option>
+              <option value="Reported">Reported</option>
+              <option value="Verified">Verified</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Fixed">Fixed</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="issues-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         DROP 5: THE FEEDBACK LEDGER (ROMAN STARS, IST DATES, AT-OB PHOTOS, REVERSE FIX)
+         ========================================================================= -->
+    <section id="feedback-ledger" class="takeover-target-5 py-14 bg-beige-card/45">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b brass-hairline pb-6">
+          <div class="space-y-1">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-brass font-bold">DROP 05 • DECODED ARCHIVE</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink-primary">The Feedback Ledger (IST • Newest First)</h2>
+            <p class="text-sm text-ink-secondary">
+              Decoded from Roman numerals, Unix timestamps converted to IST, base-64 photo links, and un-reversed dispatches. Average rating sets Sir Quacks-a-Lot's mood!
+            </p>
+          </div>
+
+          <!-- Pure CSS/HTML Average Rating Bar (No chart libraries!) -->
+          <div class="editorial-surface rounded-2xl p-4 sm:px-6 min-w-[260px] space-y-2">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="uppercase tracking-wider text-ink-secondary font-bold">Avg Rating</span>
+              <span id="feedback-avg-numeric" class="font-bold text-ink-primary text-sm">4.0 / 5.0</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-beige-card border border-ink-primary overflow-hidden">
+              <div id="feedback-avg-bar" class="h-full bg-brass transition-all duration-500" style="width: 80%"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span id="feedback-avg-stars" class="text-brass font-bold">★★★★☆</span>
+              <span id="feedback-mood-rule" class="text-moss font-bold">MOOD: HAPPY (≥4)</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="feedback-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="border-t border-beige-border bg-beige-card py-10 pb-40 sm:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <span class="font-serif font-bold text-lg text-ink-primary">CIVICLEDGER</span>
+        <p class="text-xs text-ink-secondary mt-0.5">Architectural Municipal Issue Monograph • Sir Quacks-a-Lot, Esq.</p>
+      </div>
+      <div class="text-xs font-mono text-ink-secondary">
+        All 8 Drops Active: Commentator • 3D Moods • Interview Showdown • Time Machine • Feedback Ledger • Hostile Takeover • Bouncer • Roast My Form
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       DROP 4: THE TIME MACHINE SWITCHER (BOTTOM-LEFT)
+       ========================================================================= -->
+  <div id="time-machine-dock" class="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50 bg-beige-elevated/95 backdrop-blur-md border-2 border-ink-primary rounded-2xl p-2.5 shadow-xl">
+    <div class="flex items-center justify-between gap-3 px-1.5 mb-1.5">
+      <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-brass">⏳ TIME MACHINE</span>
+      <span id="active-era-badge" class="font-mono text-[10px] font-bold text-terracotta">ERA: NOW</span>
+    </div>
+    <div class="grid grid-cols-4 gap-1.5" role="group" aria-label="Time Machine Era Selector">
+      <button type="button" data-era="now" class="era-btn px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold border border-ink-primary bg-ink-primary text-beige-elevated transition-colors">Now</button>
+      <button type="button" data-era="1999" class="era-btn px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold border border-beige-border bg-beige-card text-ink-primary hover:bg-terracotta hover:text-beige-elevated transition-colors">1999</button>
+      <button type="button" data-era="2010" class="era-btn px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold border border-beige-border bg-beige-card text-ink-primary hover:bg-terracotta hover:text-beige-elevated transition-colors">2010</button>
+      <button type="button" data-era="2077" class="era-btn px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold border border-beige-border bg-beige-card text-ink-primary hover:bg-terracotta hover:text-beige-elevated transition-colors">2077</button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       DROP 1, 2, 5, 6, 8: PERSISTENT 3D MASCOT — SIR QUACKS-A-LOT, ESQ.
+       ========================================================================= -->
+  <aside id="mascot-dock" aria-live="polite" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end max-w-[90vw] sm:max-w-sm pointer-events-none">
+    
+    <div id="quacks-speech-bubble" class="speech-bubble speech-hidden mb-3 mr-1 bg-beige-elevated border-2 border-ink-primary rounded-2xl rounded-br-sm px-4 py-3 shadow-xl max-w-xs sm:max-w-sm">
+      <div class="flex items-center justify-between gap-3 mb-1">
+        <span id="bubble-tag" class="font-mono text-[10px] font-bold uppercase tracking-wider text-terracotta">INSPECTOR</span>
+        <span id="bubble-mood-echo" class="font-mono text-[10px] text-brass font-bold">HAPPY</span>
+      </div>
+      <p id="quacks-speech-text" class="text-xs sm:text-sm font-medium text-ink-primary leading-snug">
+        Quack! Monocle adjusted and ready for civic duty.
+      </p>
+    </div>
+
+    <div class="pointer-events-auto flex items-center gap-3 bg-beige-elevated/95 backdrop-blur-md border-2 border-ink-primary rounded-2xl p-2.5 pr-4 shadow-xl relative">
+      <!-- Cage bars appear when trapped in Drop 6 Hostile Takeover -->
+      <div class="quacks-cage-bars" aria-hidden="true"></div>
+
+      <div id="quacks-mood-wrapper" class="quacks-stage mood-happy" title="Click Sir Quacks-a-Lot to cycle mood">
+        <div id="quacks-3d-head" class="quacks-3d-head">
+          <div class="quacks-ceo-crown" title="CEO & Employee of the Month">👑</div>
+          <div class="quacks-collar"></div>
+          <div class="quacks-cap"></div>
+          <div class="quacks-face-plate">
+            <div class="quacks-brows">
+              <div class="quacks-brow quacks-brow-left"></div>
+              <div class="quacks-brow quacks-brow-right"></div>
+            </div>
+            <div class="quacks-eyes-row">
+              <div class="quacks-eye">
+                <div class="quacks-eyelid"></div>
+                <div class="quacks-pupil"></div>
+              </div>
+              <div class="quacks-eye" style="position:relative;">
+                <div class="quacks-eyelid"></div>
+                <div class="quacks-pupil"></div>
+                <div class="quacks-monocle"></div>
+              </div>
+            </div>
+            <div class="quacks-beak"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col">
+        <span class="font-serif font-bold text-sm text-ink-primary tracking-tight leading-tight">Sir Quacks-a-Lot, Esq.</span>
+        <span id="quacks-title-role" class="font-mono text-[10px] text-ink-secondary">Chief Civic Pigeon</span>
+        
+        <div class="mt-1.5 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-beige-card border border-beige-border w-fit">
+          <span id="mood-dot" class="w-2 h-2 rounded-full bg-moss"></span>
+          <span id="mood-label" class="font-mono text-[10px] font-bold uppercase tracking-wider text-ink-primary">MOOD: HAPPY</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       DROP 3: HIRE OR FIRE — INTERVIEW SHOWDOWN MODAL
+       ========================================================================= -->
+  <div id="interview-modal" class="hidden fixed inset-0 z-50 bg-ink-primary/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="interview-arena-box" class="w-full max-w-4xl bg-beige-elevated border-2 border-ink-primary rounded-2xl shadow-2xl overflow-hidden my-auto">
+      
+      <div class="bg-ink-primary text-beige-elevated px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-brass">
+        <div class="flex items-center gap-2.5">
+          <span class="font-mono text-xs px-2 py-0.5 rounded bg-terracotta text-beige-elevated font-bold">SHOWDOWN</span>
+          <h2 class="font-serif text-lg sm:text-xl font-semibold">Hire or Fire: CivicLedger vs. VORTEXGRID™</h2>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1 bg-beige-elevated/10 rounded-lg p-1 font-mono text-[11px]">
+            <button type="button" data-diff="easy" class="diff-btn px-2 py-0.5 rounded text-beige-card hover:text-white">Easy</button>
+            <button type="button" data-diff="normal" class="diff-btn px-2 py-0.5 rounded bg-terracotta text-white font-bold">Normal</button>
+            <button type="button" data-diff="hard" class="diff-btn px-2 py-0.5 rounded text-beige-card hover:text-white">Hard</button>
+          </div>
+          <button type="button" id="close-interview-btn" class="px-3 py-1 rounded-lg bg-beige-elevated/15 hover:bg-terracotta text-xs font-mono font-bold transition-colors">
+            ✕ Exit
+          </button>
+        </div>
+      </div>
+
+      <!-- Dual Meters -->
+      <div class="p-5 sm:p-6 bg-beige-card/60 border-b border-beige-border grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div id="candidate-meter-box" class="space-y-2">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="font-bold text-ink-primary">SIR QUACKS-A-LOT, ESQ.</span>
+            <span id="confidence-val" class="font-bold text-moss">CONFIDENCE: 100</span>
+          </div>
+          <div class="w-full h-4 rounded-full bg-beige-base border border-ink-primary overflow-hidden p-0.5">
+            <div id="confidence-bar" class="h-full rounded-full bg-moss transition-all duration-300" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div id="interviewer-meter-box" class="space-y-2">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span class="font-bold text-terracotta">CHADWICK LEDGERBOT (VORTEXGRID™)</span>
+            <span id="patience-val" class="font-bold text-terracotta">PATIENCE: 100</span>
+          </div>
+          <div class="w-full h-4 rounded-full bg-beige-base border border-ink-primary overflow-hidden p-0.5">
+            <div id="patience-bar" class="h-full rounded-full bg-terracotta transition-all duration-300" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="interview-active-stage" class="p-5 sm:p-7 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 font-mono text-xs">
+            <span id="round-indicator" class="px-2.5 py-1 rounded bg-beige-card border border-beige-border font-bold text-ink-primary">ROUND 01</span>
+            <span id="combo-badge" class="px-2.5 py-1 rounded bg-brass-soft border border-brass font-bold text-ink-primary">WITTY STREAK: 0/3</span>
+            <span id="record-pill" class="px-2.5 py-1 rounded bg-beige-base border border-beige-border text-ink-secondary">RECORD: 0W - 0L</span>
+          </div>
+
+          <div class="flex items-center gap-2 font-mono text-xs font-bold">
+            <span class="text-ink-secondary">TIMER:</span>
+            <span id="interview-timer-text" class="px-3 py-1 rounded-lg bg-ink-primary text-beige-elevated text-sm">10.0s</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-beige-base border border-beige-border rounded-2xl p-5">
+          <div class="md:col-span-3 flex flex-col items-center text-center">
+            <div id="arena-quacks-mood" class="quacks-stage mood-happy scale-90">
+              <div class="quacks-3d-head">
+                <div class="quacks-ceo-crown">👑</div>
+                <div class="quacks-collar"></div>
+                <div class="quacks-cap"></div>
+                <div class="quacks-face-plate">
+                  <div class="quacks-brows">
+                    <div class="quacks-brow quacks-brow-left"></div>
+                    <div class="quacks-brow quacks-brow-right"></div>
+                  </div>
+                  <div class="quacks-eyes-row">
+                    <div class="quacks-eye"><div class="quacks-eyelid"></div><div class="quacks-pupil"></div></div>
+                    <div class="quacks-eye" style="position:relative;"><div class="quacks-eyelid"></div><div class="quacks-pupil"></div><div class="quacks-monocle"></div></div>
+                  </div>
+                  <div class="quacks-beak"></div>
+                </div>
+              </div>
+            </div>
+            <span id="arena-quacks-state" class="font-mono text-[10px] font-bold uppercase text-moss mt-1">CONFIDENT</span>
+          </div>
+
+          <div class="md:col-span-6 space-y-3 text-center md:text-left">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-terracotta font-bold block">CHADWICK LEDGERBOT ASKS:</span>
+            <p id="interview-question-text" class="font-serif text-lg sm:text-xl font-semibold text-ink-primary min-h-[3.5rem] leading-snug"></p>
+            <div id="interview-reaction-box" class="rounded-xl bg-beige-card border border-beige-border px-3.5 py-2.5 text-xs font-medium text-ink-secondary">
+              Pick a reply before the countdown expires!
+            </div>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col items-center text-center">
+            <div class="chadwick-stage">
+              <div class="chadwick-3d-head">
+                <div class="chadwick-visor"></div>
+                <div class="w-8 h-1 bg-red-500/70 mt-4 rounded"></div>
+              </div>
+            </div>
+            <span class="font-mono text-[10px] font-bold uppercase text-terracotta mt-1">CHADWICK LEDGERBOT</span>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div id="interview-replies-grid" class="grid grid-cols-1 gap-3"></div>
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" id="super-counter-btn" disabled class="w-full sm:w-auto px-5 py-3 rounded-xl font-mono text-xs font-bold uppercase tracking-wider border-2 border-dashed border-beige-border bg-beige-card text-ink-muted cursor-not-allowed transition-all">
+              ⚡ SUPER MOVE: COUNTER-QUESTION (Unlock: 2 Witty Replies)
+            </button>
+            <button type="button" id="restart-duel-inline" class="px-4 py-2.5 rounded-xl bg-beige-card hover:bg-beige-dark border border-beige-border font-mono text-xs font-semibold text-ink-primary">
+              ↻ Restart Match
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="interview-end-screen" class="hidden p-8 sm:p-12 text-center space-y-5">
+        <div id="end-screen-badge" class="inline-block px-4 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-widest bg-moss text-beige-elevated">
+          VERDICT
+        </div>
+        <h3 id="end-screen-title" class="font-serif text-4xl sm:text-5xl font-bold text-ink-primary">
+          YOU'RE HIRED!
+        </h3>
+        <p id="end-screen-desc" class="text-base text-ink-secondary max-w-xl mx-auto leading-relaxed"></p>
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-4">
+          <button type="button" id="rematch-btn" class="px-7 py-3.5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-beige-elevated font-semibold text-sm shadow-md">
+            ⚔️ Rematch
+          </button>
+          <button type="button" id="claim-reward-close-btn" class="px-6 py-3.5 rounded-xl bg-ink-primary hover:bg-moss text-beige-elevated font-semibold text-sm">
+            Back to CivicLedger
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       COMPLETE APPLICATION JAVASCRIPT (ALL 8 DROPS)
+       ========================================================================= -->
+  <script>
+    (() => {
+      // -----------------------------------------------------------------------
+      // 1. CIVIC ISSUES STATE (REPORT, UPVOTE, STATUS: REPORTED -> FIXED)
+      // -----------------------------------------------------------------------
+      const STATUS_STAGES = ['Reported', 'Verified', 'In Progress', 'Fixed'];
+
+      let civicIssues = [
+        {
+          id: 'CL-2026-1042',
+          type: 'Pothole',
+          location: 'Foundry Blvd & 4th Cross',
+          severity: 5,
+          title: 'Deep Axle-Breaker Crater near North Arch',
+          status: 'Reported',
+          votes: 42,
+          upvoted: false,
+          coords: { x: 212, y: 195 }
+        },
+        {
+          id: 'CL-2026-1039',
+          type: 'Broken Streetlight',
+          location: 'Cedar Commons East Gate',
+          severity: 4,
+          title: 'Four Consecutive Promenade Lamps Darkened',
+          status: 'In Progress',
+          votes: 31,
+          upvoted: false,
+          coords: { x: 385, y: 270 }
+        },
+        {
+          id: 'CL-2026-1035',
+          type: 'Overflowing Bin',
+          location: 'Old Market Clocktower Plaza',
+          severity: 4,
+          title: 'Twin Municipal Compactors Overflowing onto Curb',
+          status: 'Verified',
+          votes: 27,
+          upvoted: false,
+          coords: { x: 495, y: 115 }
+        },
+        {
+          id: 'CL-2026-1028',
+          type: 'Water Main',
+          location: '19 Tanner Lane South',
+          severity: 5,
+          title: 'Pressurized Sub-Surface Main Seeping Through Cobbles',
+          status: 'Fixed',
+          votes: 54,
+          upvoted: false,
+          coords: { x: 115, y: 105 }
+        },
+        {
+          id: 'CL-2026-1024',
+          type: 'Sidewalk Crack',
+          location: 'Grand Foundry Ave & Cedar Cross',
+          severity: 2,
+          title: 'Heaved Concrete Slab Near Pedestrian Crossing',
+          status: 'Reported',
+          votes: 16,
+          upvoted: false,
+          coords: { x: 426, y: 195 }
+        }
+      ];
+
+      let selectedRadarPinId = 'CL-2026-1042';
+      let currentEra = 'now';
+      let isTakeoverTrapped = false;
+      let feedbackDefaultMood = 'HAPPY';
+
+      // -----------------------------------------------------------------------
+      // 2. DROP 1, 2, 4, 6, 8: SIR QUACKS-A-LOT COMMENTATOR & 3D MOOD ENGINE
+      // -----------------------------------------------------------------------
+      const moodWrapper = document.getElementById('quacks-mood-wrapper');
+      const head3D = document.getElementById('quacks-3d-head');
+      const moodLabel = document.getElementById('mood-label');
+      const moodDot = document.getElementById('mood-dot');
+      const bubbleEl = document.getElementById('quacks-speech-bubble');
+      const bubbleText = document.getElementById('quacks-speech-text');
+      const bubbleTag = document.getElementById('bubble-tag');
+      const bubbleMoodEcho = document.getElementById('bubble-mood-echo');
+
+      let currentMood = 'HAPPY';
+      let lastSpeechTime = 0;
+      let hideBubbleTimeout = null;
+      let idleTimer = null;
+      let bottomScrollLock = false;
+      const lastLineMemory = {};
+
+      const ERA_DIALOGUE = {
+        '1999': {
+          click: [
+            "Hold on, this is loading on dial-up… *56k modem screech*!",
+            "Click registered onto a 1.44MB floppy disk, citizen!",
+            "Netscape Navigator 4.0 approves your hyperlink click!"
+          ],
+          scrollBottom: [
+            "You scrolled all the way down! Don't forget to sign my 1999 guestbook!",
+            "Bottom of the table layout reached! 56k couldn't stop you!"
+          ],
+          input: [
+            "Typing at 14 words per minute—my CRT monitor is humming!",
+            "ASCII characters entering the municipal mainframe!"
+          ],
+          imageHover: [
+            "Loading blueprint.gif... 14%... 28%... don't pick up the phone!",
+            "Crisp 256-color architectural pixels!"
+          ],
+          copy: [
+            "Copied to Windows 98 clipboard! Paste into Notepad.exe!",
+            "Ctrl+C saved! Y2K readiness at 100%!"
+          ],
+          doubleClick: [
+            "Double-click! Just like opening My Computer on Windows 98!",
+            "Two clicks! Careful not to crash IE 5!"
+          ],
+          resize: [
+            "Resizing your 800x600 browser window? Careful, the tables shift!",
+            "Window resized! Refreshing CRT scanlines!"
+          ]
+        },
+        '2010': {
+          click: [
+            "Web 2.0 click! Look at that glossy button sheen!",
+            "Just poked the ward office on Facebook Wall about that click!",
+            "AJAX request fired with extra specular drop shadows!"
+          ],
+          scrollBottom: [
+            "Scrolled to the footer! You earned a Web 2.0 gold star!",
+            "Bottom of the gradient reached! Share on Digg!"
+          ],
+          input: [
+            "Typing like it's a virtual iPad keyboard!",
+            "Status update: Citizen is logging a real municipal defect!"
+          ],
+          imageHover: [
+            "Inspecting glossy Web 2.0 map layers—zero Flash needed!",
+            "Look how shiny that ward radar is!"
+          ],
+          copy: [
+            "Copied to clipboard! Ready for BBM or Google Buzz!",
+            "Text cloned with Web 2.0 gloss!"
+          ],
+          doubleClick: [
+            "Double-tap! Almost like Instagramming a pothole!",
+            "Two glossy clicks registered!"
+          ],
+          resize: [
+            "Window resized! Web 2.0 shadows adapting smoothly!",
+            "Viewport changed! Glossy gradients recalculated!"
+          ]
+        },
+        '2077': {
+          click: [
+            "NEURAL LINK CONFIRMED: Sector-4 repair drone dispatched.",
+            "Cyber-click stamped onto the Neo-Ward quantum ledger!",
+            "Holographic relay triggered across the 2077 grid."
+          ],
+          scrollBottom: [
+            "Sub-level 99 cyber-grid reached. Optic implant calibrated.",
+            "End of holographic scroll. All neon perimeters accounted for."
+          ],
+          input: [
+            "Direct neural transcription active! Feeding coordinates to orbital relay.",
+            "Quantum-encrypted street report streaming live!"
+          ],
+          imageHover: [
+            "LiDAR cyber-scan active: detecting asphalt fractures below hover-lanes.",
+            "Holographic blueprint synced to your retinal HUD!"
+          ],
+          copy: [
+            "Data shard copied to your cyber-deck memory!",
+            "Quantum string cloned across the mesh!"
+          ],
+          doubleClick: [
+            "Dual-pulse cyber-click! Overclocking municipal nanobots!",
+            "Double-tap registered at 120Hz neural sync!"
+          ],
+          resize: [
+            "HUD viewport recalibrated to new holographic dimensions!",
+            "Resizing neural display frame..."
+          ]
+        }
+      };
+
+      const NOW_MOOD_DIALOGUE = {
+        click: {
+          HAPPY: [
+            "Splendid click! Another step toward pothole-free avenues.",
+            "Right on target! My brass monocle approves.",
+            "Click logged! Civic vigilance looks great on you."
+          ],
+          BORED: [
+            "Oh, look who finally remembered their mouse still works.",
+            "A click! My brass gears nearly rusted waiting for that.",
+            "Riveting. Moving the cursor at glacial committee pace."
+          ],
+          ANNOYED: [
+            "Still clicking around instead of catching my submit button?",
+            "Every click is noted in my annoyed pigeon dossier.",
+            "Hmph. Clicking won't un-ruffle my feathers."
+          ],
+          MISSED: [
+            "You're clicking here again! Promise you won't leave the tab!",
+            "Every click proves you missed Sir Quacks-a-Lot!",
+            "Welcome back—keep those clicks coming!"
+          ],
+          SMUG: [
+            "Clicking around while leaving form errors unfixed? Classic.",
+            "Ahem. Fix the form and I might drop the smirk."
+          ],
+          SCARED: [
+            "HELP! VORTEXGRID™ put me in a cage! Click the rescue trick!",
+            "Squawk! Get me out of this brass birdcage!"
+          ],
+          NEUTRAL: [
+            "Click noted. Keeping things steady and measured.",
+            "Fair enough—steady as she goes."
+          ],
+          SAD: [
+            "A click... maybe things will cheer up in the ledger.",
+            "Sigh. At least someone is still clicking."
+          ]
+        },
+        scrollBottom: {
+          HAPPY: [
+            "All the way to the footer! True architectural dedication.",
+            "Bottom reached! Not a single civic detail skipped.",
+            "Thorough inspection from top folio to footer!"
+          ],
+          BORED: [
+            "Hit the bottom, have we? Same energy level here.",
+            "Nothing down here except my yawns and the footer.",
+            "Congrats on finding the bottom of the page."
+          ],
+          ANNOYED: [
+            "Scrolling to the bottom to escape my runaway button?",
+            "No hiding in the footer! Come back and submit!"
+          ],
+          MISSED: [
+            "Back from another tab and reading down to the footer! Loyal!",
+            "Checking every inch since returning—love to see it!"
+          ],
+          SMUG: [
+            "Scrolled to the bottom while your form still needs fixing?",
+            "Even the footer knows that field needs a proper fix."
+          ],
+          SCARED: [
+            "Don't just scroll down—rescue me from VORTEXGRID™!",
+            "I'm trapped in here while you scroll! Type QUACKFREE!"
+          ],
+          NEUTRAL: [
+            "Bottom of the page reached. Balanced scroll.",
+            "Footer spotted."
+          ],
+          SAD: [
+            "At the bottom of the page... and my feathers droop.",
+            "Even the footer feels heavy today."
+          ]
+        },
+        input: {
+          HAPPY: [
+            "Crisp typing! Clear locations help crews fix issues faster.",
+            "Great details! Every accurate report saves a tire.",
+            "Keep typing—exact street names make Sir Quacks proud!"
+          ],
+          BORED: [
+            "Typing at last! Try not to fall asleep on the keyboard.",
+            "Actual keystrokes! I thought you went on vacation.",
+            "Go on then, type something exciting."
+          ],
+          ANNOYED: [
+            "Oh, NOW you type after chasing my submit button?",
+            "Make it a good report—you made me work for it!"
+          ],
+          MISSED: [
+            "Typing right after returning to the tab! Best reunion!",
+            "Tell me what you saw while away in that other tab!"
+          ],
+          SMUG: [
+            "I'm watching every keystroke with one smug eyebrow raised...",
+            "Careful now—I'll roast any invalid entry in a heartbeat!"
+          ],
+          SCARED: [
+            "Type QUACKFREE in the rescue box to free me!",
+            "Help! Don't just type—rescue Sir Quacks-a-Lot!"
+          ],
+          NEUTRAL: [
+            "Text entered. Clean and steady.",
+            "Keystrokes logged."
+          ],
+          SAD: [
+            "Typing away... hoping the civic ratings climb higher.",
+            "Keystrokes echo in the quiet ledger."
+          ]
+        },
+        imageHover: {
+          HAPPY: [
+            "Scanning the ward blueprint! Sharp architectural eyes.",
+            "Admiring the sector grid? Every pin tells a story.",
+            "Good eye—check those pins before upvoting!"
+          ],
+          BORED: [
+            "Staring at the map won't fill potholes by magic, you know.",
+            "Yes, lovely lines. Click a pin to wake me up."
+          ],
+          ANNOYED: [
+            "Don't smudge the blueprint while I'm annoyed!",
+            "Looking at the radar won't distract me from your button chase."
+          ],
+          MISSED: [
+            "Back to admiring our ward map! Missed this view!",
+            "Scanning the map together again—splendid!"
+          ],
+          SMUG: [
+            "Hovering over diagrams instead of fixing the form? Smug.",
+            "Nice hover. Now fix that form field!"
+          ],
+          SCARED: [
+            "Looking at the map while I'm caged?! Rescue me!",
+            "The map can wait—get me out of this cage!"
+          ],
+          NEUTRAL: [
+            "Hovering over visual plate.",
+            "Visual scan complete."
+          ],
+          SAD: [
+            "Staring at the map with a heavy pigeon heart...",
+            "Even the blueprint looks gloomy right now."
+          ]
+        },
+        copy: {
+          HAPPY: [
+            "Copied to clipboard! Share that civic code widely!",
+            "Ctrl+C approved! Spread accountability across the ward.",
+            "Code copied! Smart citizen move."
+          ],
+          BORED: [
+            "Copying text? At least something is moving.",
+            "Copied. Now what?"
+          ],
+          ANNOYED: [
+            "Copying text while I'm still annoyed with you? Bold.",
+            "Don't forget to credit Sir Quacks-a-Lot when you paste!"
+          ],
+          MISSED: [
+            "Copying text right after coming back? Flattering!",
+            "Taking a piece of CivicLedger with you—glad you returned!"
+          ],
+          SMUG: [
+            "Copied that—now copy the right format into your form!",
+            "Smug grin: hope you pasted something valid!"
+          ],
+          SCARED: [
+            "Don't just copy—rescue me with QUACKFREE or Ctrl+Shift+R!",
+            "Help! Trapped by Chadwick Ledgerbot!"
+          ],
+          NEUTRAL: [
+            "Copied to clipboard.",
+            "Clipboard updated."
+          ],
+          SAD: [
+            "Copied... maybe pasting it brings better luck.",
+            "Clipboard copied with a sigh."
+          ]
+        },
+        doubleClick: {
+          HAPPY: [
+            "Double-click! Double the civic enthusiasm!",
+            "Tap-tap! Extra stamp of municipal approval!",
+            "Double-clicked like a pro!"
+          ],
+          BORED: [
+            "Double-clicking to wake yourself up? Smart.",
+            "Two clicks. Still waiting for action."
+          ],
+          ANNOYED: [
+            "Double-clicking won't undo the button chase!",
+            "Easy on the double-click!"
+          ],
+          MISSED: [
+            "Double-clicking because you're thrilled to be back!",
+            "Two taps of pure joy!"
+          ],
+          SMUG: [
+            "Double-clicking won't fix a validation error, darling.",
+            "Smug beak tilt: try fixing the input instead!"
+          ],
+          SCARED: [
+            "Double-clicking won't break the cage—use QUACKFREE or the manhole!",
+            "SQUAWK! Rescue me!"
+          ],
+          NEUTRAL: [
+            "Double-click registered.",
+            "Two clicks noted."
+          ],
+          SAD: [
+            "Double-click... still feeling a bit down.",
+            "Two clicks in the quiet."
+          ]
+        },
+        resize: {
+          HAPPY: [
+            "Resizing the window? Our layout adapts cleanly!",
+            "New screen size! Sir Quacks-a-Lot fits right in."
+          ],
+          BORED: [
+            "Resizing the window for entertainment? I see how it is.",
+            "Window resized. Still waiting for a report."
+          ],
+          ANNOYED: [
+            "Resizing the browser won't catch a runaway button!",
+            "Stop resizing and submit!"
+          ],
+          MISSED: [
+            "Resizing right after returning—making yourself comfortable!",
+            "Welcome back! Layout adjusted."
+          ],
+          SMUG: [
+            "Resizing the window won't fix invalid form fields!",
+            "Smug monocle glints as your window resizes."
+          ],
+          SCARED: [
+            "Resizing won't shrink my cage! Rescue me!",
+            "Help! Get me out of VORTEXGRID's trap!"
+          ],
+          NEUTRAL: [
+            "Viewport resized.",
+            "Window dimensions updated."
+          ],
+          SAD: [
+            "Window resized... sigh.",
+            "Adjusting to new size."
+          ]
+        },
+        runawayChase: {
+          ANNOYED: [
+            "Too slow! Catch me if you really want to report it!",
+            "Missed! That button has commitment issues!",
+            "Haha, nope! Try one more time!"
+          ]
+        },
+        runawaySurrender: {
+          HAPPY: [
+            "Fine. You win. Submitting your civic report now!",
+            "Alright, alright, you caught it! You win!",
+            "Respect for the chase—report going through!"
+          ]
+        },
+        idleBored: {
+          BORED: [
+            "Hello? Did you fall into a pothole for 15 seconds? Move your mouse!",
+            "15 seconds of silence... even my monocle is getting sleepy.",
+            "Yaaawn. Type something or click a pin before I nap!"
+          ]
+        },
+        missedYou: {
+          MISSED: [
+            "YOU'RE BACK! I thought you switched to VORTEXGRID™!",
+            "Where did you go?! I missed you in that other tab!",
+            "Welcome back! Never leave Sir Quacks-a-Lot hanging!"
+          ]
+        },
+        scaredTrapped: {
+          SCARED: [
+            "HELP! VORTEXGRID™ broke the site and caged me! Hint: type QUACKFREE, press Ctrl+Shift+R, or click the CL manhole!"
+          ]
+        },
+        rescuedCompliment: {
+          HAPPY: [
+            "FREED! You reversed the takeover like a true hero! Quack-tastic!"
+          ]
+        },
+        formValidCompliment: {
+          HAPPY: [
+            "Magnificent form! Crisp details, valid format, zero nonsense—top-tier reporting!"
+          ]
+        }
+      };
+
+      function pickNonRepeatingLine(actionKey, moodOverride = null) {
+        const activeMood = moodOverride || currentMood;
+        let lines = null;
+
+        if (currentEra !== 'now' && ERA_DIALOGUE[currentEra] && ERA_DIALOGUE[currentEra][actionKey]) {
+          lines = ERA_DIALOGUE[currentEra][actionKey];
+        } else {
+          const bucket = NOW_MOOD_DIALOGUE[actionKey];
+          if (bucket) {
+            lines = bucket[activeMood] || bucket.HAPPY || Object.values(bucket)[0];
+          }
+        }
+
+        if (!lines || lines.length === 0) {
+          return "Sir Quacks-a-Lot, Esq. is on patrol.";
+        }
+
+        const memKey = `${currentEra}_${actionKey}_${activeMood}`;
+        const prev = lastLineMemory[memKey];
+        if (lines.length === 1) return lines[0];
+
+        let chosen;
+        do {
+          chosen = lines[Math.floor(Math.random() * lines.length)];
+        } while (chosen === prev);
+
+        lastLineMemory[memKey] = chosen;
+        return chosen;
+      }
+
+      function setMascotMood(newMood) {
+        if (isTakeoverTrapped && newMood !== 'SCARED' && newMood !== 'HAPPY') {
+          newMood = 'SCARED';
+        }
+        currentMood = newMood;
+
+        moodWrapper.classList.remove(
+          'mood-happy', 'mood-bored', 'mood-missed', 'mood-annoyed',
+          'mood-nervous', 'mood-panicking', 'mood-scared', 'mood-smug',
+          'mood-neutral', 'mood-sad'
+        );
+        head3D.classList.remove('mood-burst');
+        void head3D.offsetWidth;
+        head3D.classList.add('mood-burst');
+
+        const classMap = {
+          HAPPY: 'mood-happy',
+          BORED: 'mood-bored',
+          MISSED: 'mood-missed',
+          ANNOYED: 'mood-annoyed',
+          NERVOUS: 'mood-nervous',
+          PANICKING: 'mood-panicking',
+          SCARED: 'mood-scared',
+          SMUG: 'mood-smug',
+          NEUTRAL: 'mood-neutral',
+          SAD: 'mood-sad'
+        };
+        moodWrapper.classList.add(classMap[newMood] || 'mood-happy');
+
+        const textMap = {
+          HAPPY: 'MOOD: HAPPY',
+          BORED: 'MOOD: BORED',
+          MISSED: 'MOOD: MISSED YOU',
+          ANNOYED: 'MOOD: ANNOYED',
+          NERVOUS: 'MOOD: NERVOUS',
+          PANICKING: 'MOOD: PANICKING',
+          SCARED: 'MOOD: SCARED',
+          SMUG: 'MOOD: SMUG',
+          NEUTRAL: 'MOOD: NEUTRAL',
+          SAD: 'MOOD: SAD'
+        };
+        const dotMap = {
+          HAPPY: 'bg-moss',
+          BORED: 'bg-ink-muted',
+          MISSED: 'bg-brass',
+          ANNOYED: 'bg-terracotta',
+          NERVOUS: 'bg-ochre',
+          PANICKING: 'bg-terracotta animate-ping',
+          SCARED: 'bg-terracotta animate-ping',
+          SMUG: 'bg-brass',
+          NEUTRAL: 'bg-ink-secondary',
+          SAD: 'bg-ink-muted'
+        };
+
+        moodLabel.textContent = textMap[newMood] || 'MOOD: HAPPY';
+        bubbleMoodEcho.textContent = newMood;
+        moodDot.className = `w-2 h-2 rounded-full ${dotMap[newMood] || 'bg-moss'}`;
+      }
+
+      // Rate limit: at most 1 comment every 2 seconds; fades out after 3 seconds
+      function quacksSpeak(actionKey, tag = 'INSPECTOR', bypassCooldown = false, moodOverride = null, customText = null) {
+        const now = Date.now();
+        if (!bypassCooldown && now - lastSpeechTime < 2000) return;
+        lastSpeechTime = now;
+
+        const text = customText || pickNonRepeatingLine(actionKey, moodOverride);
+        bubbleTag.textContent = currentEra === 'now' ? tag : `${currentEra} • ${tag}`;
+        bubbleMoodEcho.textContent = moodOverride || currentMood;
+        bubbleText.textContent = text;
+
+        bubbleEl.classList.remove('speech-hidden');
+        bubbleEl.classList.add('speech-visible');
+
+        clearTimeout(hideBubbleTimeout);
+        hideBubbleTimeout = setTimeout(() => {
+          bubbleEl.classList.remove('speech-visible');
+          bubbleEl.classList.add('speech-hidden');
+        }, 3000);
+      }
+
+      function resetIdleTimer() {
+        clearTimeout(idleTimer);
+        if (currentMood === 'BORED' && !isTakeoverTrapped) {
+          setMascotMood(feedbackDefaultMood);
+        }
+        idleTimer = setTimeout(() => {
+          if (!isTakeoverTrapped) {
+            setMascotMood('BORED');
+            quacksSpeak('idleBored', '15S IDLE', true, 'BORED');
+          }
+        }, 15000);
+      }
+
+      // Event listeners for Drop 1 & Drop 2
+      document.addEventListener('click', (e) => {
+        resetIdleTimer();
+        const target = e.target.closest('button, a');
+        if (!target || target.id === 'runaway-submit-btn') return;
+        quacksSpeak('click', 'CLICK');
+      });
+
+      window.addEventListener('scroll', () => {
+        resetIdleTimer();
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
+          if (!bottomScrollLock) {
+            bottomScrollLock = true;
+            quacksSpeak('scrollBottom', 'BOTTOM SCROLL');
+            setTimeout(() => { bottomScrollLock = false; }, 5000);
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener('input', (e) => {
+        resetIdleTimer();
+        if (e.target.matches('input, textarea')) {
+          quacksSpeak('input', 'TYPING');
+        }
+      });
+
+      document.addEventListener('mouseover', (e) => {
+        const imgBox = e.target.closest('.mascot-watch-img');
+        if (imgBox && !imgBox.dataset.hoverLock) {
+          imgBox.dataset.hoverLock = '1';
+          quacksSpeak('imageHover', 'HOVER');
+          setTimeout(() => { delete imgBox.dataset.hoverLock; }, 2500);
+        }
+      });
+
+      document.addEventListener('copy', () => {
+        resetIdleTimer();
+        quacksSpeak('copy', 'COPY');
+      });
+
+      document.addEventListener('dblclick', () => {
+        resetIdleTimer();
+        quacksSpeak('doubleClick', 'DOUBLE-CLICK');
+      });
+
+      window.addEventListener('resize', () => {
+        resetIdleTimer();
+        quacksSpeak('resize', 'RESIZE');
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        resetIdleTimer();
+        if (currentMood === 'HAPPY' || currentMood === 'NEUTRAL') {
+          const rx = (0.5 - e.clientY / window.innerHeight) * 18;
+          const ry = (e.clientX / window.innerWidth - 0.5) * 26;
+          head3D.style.transform = `rotateY(${ry.toFixed(1)}deg) rotateX(${rx.toFixed(1)}deg)`;
+        }
+      }, { passive: true });
+
+      window.addEventListener('keydown', resetIdleTimer);
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          resetIdleTimer();
+          if (isTakeoverTrapped) {
+            setMascotMood('SCARED');
+            quacksSpeak('scaredTrapped', 'TRAPPED!', true, 'SCARED');
+          } else {
+            setMascotMood('MISSED');
+            quacksSpeak('missedYou', 'MISSED YOU', true, 'MISSED');
+          }
+        }
+      });
+
+      head3D.addEventListener('click', () => {
+        const moods = ['HAPPY', 'BORED', 'MISSED', 'ANNOYED', 'SMUG', 'NEUTRAL', 'SAD'];
+        const next = moods[(moods.indexOf(currentMood) + 1) % moods.length];
+        setMascotMood(next);
+        quacksSpeak('click', 'MOOD SWAP', true, next);
+      });
+
+      resetIdleTimer();
+
+      // -----------------------------------------------------------------------
+      // 3. DROP 1: RUNAWAY SUBMIT BUTTON (3 DODGES -> 4TH GIVES UP)
+      // -----------------------------------------------------------------------
+      const runawayArena = document.getElementById('runaway-arena');
+      const runawayBtn = document.getElementById('runaway-submit-btn');
+      const runawayHint = document.getElementById('runaway-hint-text');
+      let runawayDodges = 0;
+
+      runawayBtn.addEventListener('mouseenter', () => {
+        if (runawayDodges < 3) {
+          runawayDodges++;
+          const arenaRect = runawayArena.getBoundingClientRect();
+          const btnRect = runawayBtn.getBoundingClientRect();
+          const maxX = Math.max(12, arenaRect.width - btnRect.width - 12);
+          const maxY = Math.max(8, arenaRect.height - btnRect.height - 8);
+
+          runawayBtn.style.left = `${Math.floor(10 + Math.random() * (maxX - 10))}px`;
+          runawayBtn.style.top = `${Math.floor(6 + Math.random() * (maxY - 6))}px`;
+
+          setMascotMood('ANNOYED');
+          quacksSpeak('runawayChase', `CHASE ${runawayDodges}/3`, true, 'ANNOYED');
+          runawayHint.textContent = `Dodged (${runawayDodges}/3)! 1 more dodge before surrender.`;
+        } else if (runawayDodges === 3) {
+          runawayDodges++;
+          runawayBtn.textContent = 'Fine. You win. Submit ✓';
+          runawayBtn.classList.remove('bg-terracotta', 'hover:bg-terracotta-dark');
+          runawayBtn.classList.add('bg-moss', 'hover:bg-ink-primary');
+          runawayHint.textContent = 'Fine. You win. Click now to submit!';
+          setMascotMood('HAPPY');
+          quacksSpeak('runawaySurrender', 'YOU WIN', true, 'HAPPY');
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // 4. DROP 8: ROAST MY FORM (5+ RULES + SMUG MOOD + FIXES)
+      // -----------------------------------------------------------------------
+      const reportForm = document.getElementById('civic-report-form');
+      const roastBanner = document.getElementById('form-roast-banner');
+      const dateInputEl = document.getElementById('issue-date');
+
+      // Default today's date in YYYY-MM-DD
+      const todayISO = new Date().toISOString().split('T')[0];
+      dateInputEl.value = todayISO;
+
+      function validateFormWithRoast() {
+        const locationVal = document.getElementById('issue-location').value.trim();
+        const severityVal = Number(document.getElementById('issue-severity').value);
+        const dateVal = document.getElementById('issue-date').value;
+        const titleVal = document.getElementById('issue-title').value.trim();
+        const contactVal = document.getElementById('issue-contact').value.trim();
+
+        // Check 1: Empty location
+        if (!locationVal) {
+          return "Roast: A blank street location helps crews about as much as a chocolate teapot. Fix: Enter a real street or landmark.";
+        }
+        // Check 2: Severity out of 1-5 range
+        if (!Number.isFinite(severityVal) || severityVal < 1 || severityVal > 5) {
+          return "Roast: Severity outside 1–5? Calm down, we're grading potholes, not asteroid impacts. Fix: Pick a number from 1 to 5.";
+        }
+        // Check 3: Date in the past
+        if (dateVal && dateVal < todayISO) {
+          return "Roast: Reporting a past date like a time-traveling surveyor? Fix: Choose today's date or a future inspection date.";
+        }
+        // Check 4: Headline too short (< 6 chars)
+        if (titleVal.length < 6) {
+          return "Roast: That headline is shorter than my patience at a town hall meeting. Fix: Write at least 6 characters describing the issue.";
+        }
+        // Check 5: Email format check
+        if (!contactVal.includes('@') || !contactVal.includes('.')) {
+          return "Roast: That's not an email, that's a cry for help. Fix: Enter a valid address like name@example.com.";
+        }
+
+        return null;
+      }
+
+      function triggerFormRoastCheck(isSubmitEvent = false) {
+        const errorMsg = validateFormWithRoast();
+        if (errorMsg) {
+          roastBanner.textContent = errorMsg;
+          roastBanner.classList.remove('hidden');
+          document.getElementById('form-success-toast').classList.add('hidden');
+          setMascotMood('SMUG');
+          quacksSpeak('input', 'ROAST', isSubmitEvent, 'SMUG', errorMsg);
+          return false;
+        } else {
+          roastBanner.classList.add('hidden');
+          if (isSubmitEvent) {
+            setMascotMood('HAPPY');
+            quacksSpeak('formValidCompliment', 'COMPLIMENT', true, 'HAPPY');
+          }
+          return true;
+        }
+      }
+
+      ['issue-location', 'issue-severity', 'issue-date', 'issue-title', 'issue-contact'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          if (!roastBanner.classList.contains('hidden')) {
+            triggerFormRoastCheck(false);
+          }
+        });
+      });
+
+      reportForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!triggerFormRoastCheck(true)) return;
+
+        const type = document.getElementById('issue-type').value;
+        const location = document.getElementById('issue-location').value.trim();
+        const severity = Number(document.getElementById('issue-severity').value);
+        const title = document.getElementById('issue-title').value.trim();
+
+        const newId = `CL-2026-${Math.floor(1050 + Math.random() * 880)}`;
+        civicIssues.unshift({
+          id: newId,
+          type,
+          location,
+          severity,
+          title,
+          status: 'Reported',
+          votes: 1,
+          upvoted: true,
+          coords: {
+            x: Math.floor(100 + Math.random() * 440),
+            y: Math.floor(80 + Math.random() * 230)
+          }
+        });
+
+        selectedRadarPinId = newId;
+        refreshAllViews();
+
+        // Reset form & runaway state
+        reportForm.reset();
+        dateInputEl.value = todayISO;
+        document.getElementById('issue-severity').value = '4';
+        runawayDodges = 0;
+        runawayBtn.style.left = '14px';
+        runawayBtn.style.top = '22px';
+        runawayBtn.textContent = 'Submit Report →';
+        runawayBtn.classList.remove('bg-moss', 'hover:bg-ink-primary');
+        runawayBtn.classList.add('bg-terracotta', 'hover:bg-terracotta-dark');
+        runawayHint.textContent = 'Keyboard Tab + Enter always works';
+
+        const toast = document.getElementById('form-success-toast');
+        document.getElementById('form-success-msg').textContent = `Report ${newId} ("${title}") added to the live board!`;
+        toast.classList.remove('hidden');
+      });
+
+      // -----------------------------------------------------------------------
+      // 5. DROP 4: TIME MACHINE SWITCHER (NOW, 1999, 2010, 2077)
+      // -----------------------------------------------------------------------
+      const eraButtons = document.querySelectorAll('.era-btn');
+      const activeEraBadge = document.getElementById('active-era-badge');
+
+      function applyTimeMachineEra(era) {
+        currentEra = era;
+        document.body.classList.remove('era-1999', 'era-2010', 'era-2077');
+        if (era !== 'now') {
+          document.body.classList.add(`era-${era}`);
+        }
+        activeEraBadge.textContent = `ERA: ${era.toUpperCase()}`;
+
+        eraButtons.forEach(btn => {
+          const active = btn.dataset.era === era;
+          btn.className = active
+            ? 'era-btn px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold border border-ink-primary bg-ink-primary text-beige-elevated transition-colors'
+            : 'era-btn px-2.5 py-1.5 rounded-lg font-mono text-xs font-bold border border-beige-border bg-beige-card text-ink-primary hover:bg-terracotta hover:text-beige-elevated transition-colors';
+        });
+
+        if (era === '1999') {
+          const vEl = document.getElementById('visitor-counter-99');
+          const n = (parseInt(vEl.textContent, 10) || 42) + 1;
+          vEl.textContent = String(n).padStart(6, '0');
+        }
+
+        quacksSpeak('click', `ERA ${era.toUpperCase()}`, true);
+      }
+
+      eraButtons.forEach(btn => {
+        btn.addEventListener('click', () => applyTimeMachineEra(btn.dataset.era));
+      });
+
+      // -----------------------------------------------------------------------
+      // 6. DROP 3: HIRE OR FIRE — INTERVIEW SHOWDOWN (VS. CHADWICK LEDGERBOT)
+      // -----------------------------------------------------------------------
+      const INTERVIEW_QUESTIONS = [
+        {
+          question: "Why should VORTEXGRID™ hire a brass-monocled pigeon over an automated office toaster?",
+          replies: [
+            { text: "A toaster burns toast; I burn through municipal potholes with audited ward precision.", type: "witty", damage: 25, roast: "Chadwick Ledgerbot's visor flickers! 'Bold claim, feathered auditor.'" },
+            { text: "I track street issues reliably from Reported to Fixed.", type: "safe", damage: 10, roast: "Chadwick nods: 'Acceptable workflow.'" },
+            { text: "Honestly, a toaster has fewer feathers and never demands birdseed.", type: "cringe", damage: -20, roast: "Chadwick scoffs: 'Disqualified for feather-related honesty!'" }
+          ]
+        },
+        {
+          question: "Where do you see yourself in 5 minutes when our runaway button dodges your beak?",
+          replies: [
+            { text: "Right behind you, auditing every corner of VORTEXGRID™'s balance sheet!", type: "witty", damage: 25, roast: "Chadwick's chassis sparks! 'Uncomfortably direct!'" },
+            { text: "Checking keyboard accessibility so Tab+Enter always works.", type: "safe", damage: 10, roast: "Chadwick notes: 'Compliance is passable.'" },
+            { text: "Flying out the window to look for breadcrumbs.", type: "cringe", damage: -20, roast: "Chadwick groans: 'Security, fetch a net!'" }
+          ]
+        },
+        {
+          question: "Why choose warm beige parchment over VORTEXGRID™'s blinding neon purple?",
+          replies: [
+            { text: "Because citizens read civic reports in daylight, not inside a rave.", type: "witty", damage: 25, roast: "DIRECT HIT! Chadwick's neon ego takes a battering!" },
+            { text: "High legibility and calm contrast help residents scan issues.", type: "safe", damage: 10, roast: "Chadwick murmurs: 'Ergonomically reasonable.'" },
+            { text: "We ran out of purple toner in 1999.", type: "cringe", damage: -20, roast: "Chadwick laughs coldly: 'Pathetic procurement!'" }
+          ]
+        },
+        {
+          question: "How does CivicLedger handle a bin overflowing on Clocktower Plaza?",
+          replies: [
+            { text: "Pin it on the radar, rally community upvotes, and track it all the way to Fixed.", type: "witty", damage: 25, roast: "Chadwick recoils! 'Transparent accountability is bad for corporate spin!'" },
+            { text: "Log the type, location, and severity and update the status stage.", type: "safe", damage: 10, roast: "Chadwick taps his console: 'Standard procedure.'" },
+            { text: "Pretend it's avant-garde street art.", type: "cringe", damage: -20, roast: "Chadwick flashes red: 'Sanitation violation!'" }
+          ]
+        },
+        {
+          question: "What happens if a user leaves your tab and comes back later?",
+          replies: [
+            { text: "My 3D gyroscope spots them immediately and welcomes them back with full charm!", type: "witty", damage: 25, roast: "Chadwick's sensors stutter! 'Suspiciously effective retention!'" },
+            { text: "The visibilitychange event updates my mood to MISSED YOU.", type: "safe", damage: 10, roast: "Chadwick nods: 'Clean event handling.'" },
+            { text: "I forget my own name and stare at a wall.", type: "cringe", damage: -20, roast: "Chadwick sighs: 'Memory leak detected!'" }
+          ]
+        },
+        {
+          question: "Why should a citizen upvote an existing pothole report instead of filing a duplicate?",
+          replies: [
+            { text: "Because 15 neighbors shouting 'SAME CRATER!' carries louder weight than one voice.", type: "witty", damage: 25, roast: "Chadwick's optics whir! 'Collective leverage is dangerous!'" },
+            { text: "Upvoting boosts visibility and promotes reports to Verified.", type: "safe", damage: 10, roast: "Chadwick replies: 'Logical prioritization.'" },
+            { text: "Because typing is hard and clicking a triangle is easy.", type: "cringe", damage: -20, roast: "Chadwick scowls: 'Zero strategic depth!'" }
+          ]
+        },
+        {
+          question: "What if VORTEXGRID™ tries to take over your site?",
+          replies: [
+            { text: "Even if you shake the layout, citizens will reverse your takeover and free me!", type: "witty", damage: 25, roast: "CRITICAL HIT! Chadwick's firewall shudders!" },
+            { text: "We restore the layout and return to normal operation.", type: "safe", damage: 10, roast: "Chadwick notes: 'Resilient architecture.'" },
+            { text: "I surrender immediately in exchange for shiny seeds.", type: "cringe", damage: -20, roast: "Chadwick smirks: 'Bribery accepted—just kidding, you're fired!'" }
+          ]
+        },
+        {
+          question: "Final question: Why haven't you quit this interrogation yet?",
+          replies: [
+            { text: "Because a monocled pigeon never backs down from an over-caffeinated toaster!", type: "witty", damage: 25, roast: "DEVASTATING WIT! Chadwick's patience is in tatters!" },
+            { text: "I'm seeing this interview through to the final verdict.", type: "safe", damage: 10, roast: "Chadwick replies: 'Stubbornness noted.'" },
+            { text: "I forgot where the exit door is.", type: "cringe", damage: -20, roast: "Chadwick points to the door: 'Right there!'" }
+          ]
+        }
+      ];
+
+      let duelRecord = { wins: 0, losses: 0, ceoUnlocked: false };
+      try {
+        const saved = JSON.parse(localStorage.getItem('civicledger_duel_v2'));
+        if (saved) duelRecord = { ...duelRecord, ...saved };
+      } catch (e) {}
+
+      function saveDuelRecord() {
+        try {
+          localStorage.setItem('civicledger_duel_v2', JSON.stringify(duelRecord));
+        } catch (e) {}
+        syncDuelRecordUI();
+      }
+
+      function syncDuelRecordUI() {
+        const str = `${duelRecord.wins}W - ${duelRecord.losses}L`;
+        document.getElementById('banner-win-loss').textContent = str;
+        document.getElementById('record-pill').textContent = `RECORD: ${str}`;
+        if (duelRecord.ceoUnlocked) {
+          document.body.classList.add('ceo-unlocked');
+          document.getElementById('ceo-header-badge').classList.remove('hidden');
+          document.getElementById('ceo-header-badge').classList.add('inline-flex');
+          document.getElementById('quacks-title-role').textContent = 'CEO & Employee of the Month';
+        }
+      }
+      syncDuelRecordUI();
+
+      let duelDiff = 'normal';
+      let confMeter = 100;
+      let patMeter = 100;
+      let roundNum = 1;
+      let wittyChain = 0;
+      let totalWitty = 0;
+      let counterMoveUsed = false;
+      let deck = [];
+      let clockTimer = null;
+      let typeTimer = null;
+      let secsLeft = 10;
+      let turnLocked = false;
+
+      const interviewModal = document.getElementById('interview-modal');
+      const confBar = document.getElementById('confidence-bar');
+      const patBar = document.getElementById('patience-bar');
+      const confVal = document.getElementById('confidence-val');
+      const patVal = document.getElementById('patience-val');
+      const timerDisp = document.getElementById('interview-timer-text');
+      const qDisp = document.getElementById('interview-question-text');
+      const reactDisp = document.getElementById('interview-reaction-box');
+      const repliesWrap = document.getElementById('interview-replies-grid');
+      const counterBtn = document.getElementById('super-counter-btn');
+
+      function shuffle(list) {
+        const arr = [...list];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function turnSeconds() {
+        if (duelDiff === 'easy') return 12;
+        if (duelDiff === 'hard') return 7;
+        return 10;
+      }
+
+      function syncDuelMeters() {
+        confMeter = Math.max(0, Math.min(100, confMeter));
+        patMeter = Math.max(0, Math.min(100, patMeter));
+
+        confBar.style.width = `${confMeter}%`;
+        patBar.style.width = `${patMeter}%`;
+        confVal.textContent = `CONFIDENCE: ${confMeter}`;
+        patVal.textContent = `PATIENCE: ${patMeter}`;
+
+        const arenaBox = document.getElementById('arena-quacks-mood');
+        const arenaState = document.getElementById('arena-quacks-state');
+        arenaBox.classList.remove('mood-happy', 'mood-nervous', 'mood-panicking');
+
+        if (confMeter > 60) {
+          arenaBox.classList.add('mood-happy');
+          arenaState.textContent = 'CONFIDENT';
+          arenaState.className = 'font-mono text-[10px] font-bold uppercase text-moss mt-1';
+          setMascotMood('HAPPY');
+        } else if (confMeter >= 30) {
+          arenaBox.classList.add('mood-nervous');
+          arenaState.textContent = 'NERVOUS';
+          arenaState.className = 'font-mono text-[10px] font-bold uppercase text-ochre mt-1';
+          setMascotMood('NERVOUS');
+        } else {
+          arenaBox.classList.add('mood-panicking');
+          arenaState.textContent = 'PANICKING';
+          arenaState.className = 'font-mono text-[10px] font-bold uppercase text-terracotta mt-1';
+          setMascotMood('PANICKING');
+        }
+
+        document.getElementById('combo-badge').textContent = `WITTY STREAK: ${wittyChain}/3`;
+        if (totalWitty >= 2 && !counterMoveUsed) {
+          counterBtn.disabled = false;
+          counterBtn.className = 'w-full sm:w-auto px-5 py-3 rounded-xl font-mono text-xs font-bold uppercase tracking-wider border-2 border-ink-primary bg-brass text-beige-elevated shadow-md hover:bg-terracotta cursor-pointer transition-all';
+          counterBtn.textContent = '⚡ SUPER MOVE READY: COUNTER-QUESTION (-35 PATIENCE)!';
+        } else if (counterMoveUsed) {
+          counterBtn.disabled = true;
+          counterBtn.className = 'w-full sm:w-auto px-5 py-3 rounded-xl font-mono text-xs font-bold uppercase tracking-wider border border-beige-border bg-beige-card text-ink-muted cursor-not-allowed';
+          counterBtn.textContent = '⚡ COUNTER-QUESTION USED';
+        } else {
+          counterBtn.disabled = true;
+          counterBtn.className = 'w-full sm:w-auto px-5 py-3 rounded-xl font-mono text-xs font-bold uppercase tracking-wider border-2 border-dashed border-beige-border bg-beige-card text-ink-muted cursor-not-allowed';
+          counterBtn.textContent = `⚡ SUPER MOVE: COUNTER-QUESTION (${totalWitty}/2 Witty Replies)`;
+        }
+      }
+
+      function flashShake(id) {
+        const el = document.getElementById(id);
+        el.classList.remove('meter-hit');
+        void el.offsetWidth;
+        el.classList.add('meter-hit');
+      }
+
+      function initShowdown() {
+        clearInterval(clockTimer);
+        clearInterval(typeTimer);
+        confMeter = 100;
+        patMeter = 100;
+        roundNum = 1;
+        wittyChain = 0;
+        totalWitty = 0;
+        counterMoveUsed = false;
+        deck = shuffle(INTERVIEW_QUESTIONS);
+
+        document.getElementById('interview-end-screen').classList.add('hidden');
+        document.getElementById('interview-active-stage').classList.remove('hidden');
+        reactDisp.textContent = 'Chadwick Ledgerbot boots his interrogation module...';
+        syncDuelMeters();
+        nextShowdownRound();
+      }
+
+      function nextShowdownRound() {
+        if (patMeter <= 0) return endShowdown(true);
+        if (confMeter <= 0) return endShowdown(false);
+
+        turnLocked = false;
+        if (deck.length === 0) deck = shuffle(INTERVIEW_QUESTIONS);
+        const item = deck.pop();
+        document.getElementById('round-indicator').textContent = `ROUND ${String(roundNum).padStart(2, '0')}`;
+
+        clearInterval(typeTimer);
+        qDisp.textContent = '';
+        let i = 0;
+        const full = `"${item.question}"`;
+        typeTimer = setInterval(() => {
+          qDisp.textContent += full[i] || '';
+          i++;
+          if (i >= full.length) clearInterval(typeTimer);
+        }, 20);
+
+        const opts = shuffle(item.replies);
+        repliesWrap.innerHTML = opts.map((r, idx) => `
+          <button type="button" data-idx="${idx}" class="reply-btn text-left p-4 rounded-xl bg-beige-base hover:bg-beige-card border border-beige-border hover:border-ink-primary transition-all">
+            <span class="text-xs sm:text-sm font-medium text-ink-primary"><strong class="font-mono text-brass mr-1.5">[0${idx + 1}]</strong>${r.text}</span>
+          </button>
+        `).join('');
+
+        repliesWrap.querySelectorAll('.reply-btn').forEach((btn, idx) => {
+          btn.addEventListener('click', () => pickShowdownReply(opts[idx]));
+        });
+
+        clearInterval(clockTimer);
+        secsLeft = turnSeconds();
+        timerDisp.textContent = `${secsLeft.toFixed(1)}s`;
+        timerDisp.className = 'px-3 py-1 rounded-lg bg-ink-primary text-beige-elevated text-sm';
+
+        clockTimer = setInterval(() => {
+          if (turnLocked) return;
+          secsLeft = Math.max(0, secsLeft - 0.1);
+          timerDisp.textContent = `${secsLeft.toFixed(1)}s`;
+          if (secsLeft <= 3.0) {
+            timerDisp.className = 'px-3 py-1 rounded-lg bg-terracotta text-beige-elevated text-sm animate-pulse';
+          }
+          if (secsLeft <= 0) {
+            clearInterval(clockTimer);
+            turnLocked = true;
+            wittyChain = 0;
+            confMeter -= 20;
+            flashShake('candidate-meter-box');
+            reactDisp.innerHTML = `<span class="text-terracotta font-bold">TIME UP (-20 Confidence)!</span> Chadwick Ledgerbot: "Dead air costs billable seconds."`;
+            syncDuelMeters();
+            setTimeout(() => { roundNum++; nextShowdownRound(); }, 1400);
+          }
+        }, 100);
+      }
+
+      function pickShowdownReply(reply) {
+        if (turnLocked) return;
+        turnLocked = true;
+        clearInterval(clockTimer);
+
+        if (reply.type === 'witty') {
+          wittyChain++;
+          totalWitty++;
+          const combo = wittyChain >= 3;
+          const dmg = combo ? 50 : 25;
+          if (combo) wittyChain = 0;
+          patMeter -= dmg;
+          flashShake('interviewer-meter-box');
+          reactDisp.innerHTML = `<span class="text-moss font-bold">${combo ? '🔥 3x WITTY COMBO! DOUBLE DAMAGE (-50 Patience)!' : 'WITTY (-25 Patience)!'}</span> ${reply.roast}`;
+        } else if (reply.type === 'safe') {
+          wittyChain = 0;
+          patMeter -= 10;
+          flashShake('interviewer-meter-box');
+          reactDisp.innerHTML = `<span class="text-brass font-bold">SAFE (-10 Patience).</span> ${reply.roast}`;
+        } else {
+          wittyChain = 0;
+          confMeter -= 20;
+          flashShake('candidate-meter-box');
+          reactDisp.innerHTML = `<span class="text-terracotta font-bold">CRINGE (-20 Confidence)!</span> ${reply.roast}`;
+        }
+
+        syncDuelMeters();
+        setTimeout(() => { roundNum++; nextShowdownRound(); }, 1450);
+      }
+
+      counterBtn.addEventListener('click', () => {
+        if (turnLocked || totalWitty < 2 || counterMoveUsed) return;
+        turnLocked = true;
+        clearInterval(clockTimer);
+        counterMoveUsed = true;
+        patMeter -= 35;
+        confMeter += 15;
+        flashShake('interviewer-meter-box');
+        reactDisp.innerHTML = `<span class="text-brass font-bold">⚡ COUNTER-QUESTION (-35 Patience, +15 Confidence)!</span> Sir Quacks-a-Lot asks: "If VORTEXGRID™ is so smart, why are your streetlamps still dark?"`;
+        syncDuelMeters();
+        setTimeout(() => { roundNum++; nextShowdownRound(); }, 1700);
+      });
+
+      function endShowdown(won) {
+        clearInterval(clockTimer);
+        clearInterval(typeTimer);
+        document.getElementById('interview-active-stage').classList.add('hidden');
+        document.getElementById('interview-end-screen').classList.remove('hidden');
+
+        const badge = document.getElementById('end-screen-badge');
+        const title = document.getElementById('end-screen-title');
+        const desc = document.getElementById('end-screen-desc');
+
+        if (won) {
+          duelRecord.wins++;
+          duelRecord.ceoUnlocked = true;
+          saveDuelRecord();
+          setMascotMood('HAPPY');
+          badge.textContent = 'HIRED • GOLDEN CEO CROWN UNLOCKED 👑';
+          badge.className = 'inline-block px-4 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-widest bg-moss text-beige-elevated';
+          title.textContent = "YOU'RE HIRED!";
+          desc.textContent = "Chadwick Ledgerbot ran out of patience! Sir Quacks-a-Lot, Esq. wins the show and unlocks his Golden CEO Crown & Employee of the Month title on CivicLedger!";
+        } else {
+          duelRecord.losses++;
+          saveDuelRecord();
+          setMascotMood('ANNOYED');
+          badge.textContent = 'REJECTED';
+          badge.className = 'inline-block px-4 py-1.5 rounded-full font-mono text-xs font-bold uppercase tracking-widest bg-terracotta text-beige-elevated';
+          title.textContent = "We'll get back to you…";
+          desc.textContent = "Confidence hit zero! Hit Rematch and give Chadwick Ledgerbot a proper beak-lashing.";
+        }
+      }
+
+      ['nav-open-interview-btn', 'hero-interview-cta', 'banner-launch-interview'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => {
+          interviewModal.classList.remove('hidden');
+          initShowdown();
+        });
+      });
+      document.getElementById('close-interview-btn').addEventListener('click', () => {
+        clearInterval(clockTimer);
+        clearInterval(typeTimer);
+        interviewModal.classList.add('hidden');
+        setMascotMood(feedbackDefaultMood);
+      });
+      document.getElementById('claim-reward-close-btn').addEventListener('click', () => {
+        interviewModal.classList.add('hidden');
+        setMascotMood(feedbackDefaultMood);
+      });
+      document.getElementById('rematch-btn').addEventListener('click', initShowdown);
+      document.getElementById('restart-duel-inline').addEventListener('click', initShowdown);
+
+      document.querySelectorAll('.diff-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          duelDiff = btn.dataset.diff;
+          document.querySelectorAll('.diff-btn').forEach(b => {
+            b.className = b.dataset.diff === duelDiff
+              ? 'diff-btn px-2 py-0.5 rounded bg-terracotta text-white font-bold'
+              : 'diff-btn px-2 py-0.5 rounded text-beige-card hover:text-white';
+          });
+          initShowdown();
+        });
+      });
+
+      // -----------------------------------------------------------------------
+      // 7. DROP 5: THE FEEDBACK LEDGER (DECODE ROMAN, IST TIME, AT-OB PHOTO, REVERSE)
+      // -----------------------------------------------------------------------
+      const RAW_FEEDBACK_LINES = [
+        "III;1796235900;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLW93bC8xMjA=;Used it at 2 AM. It judged me silently. Still useful.",
+        "IV;1795870800;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLW1vbS8xMjA=;My mom found this site. Now she uses it more than me.",
+        "V;1796262600;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLWJvc3MvMTIw;Found what I needed faster than my excuses.",
+        "II;1795967100;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLXNwaW4vMTIw;.won sdneirf tseb era I dna rennips gnidaol ehT",
+        "V;1796112600;aHR0cHM6Ly9waWNzdW0ucGhvdG9zL3NlZWQvc25zLWVuZW15LzEyMA==;Recommended it to my enemies. Now they're productive."
+      ];
+
+      const ROMAN_TO_NUM = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
+
+      const MASCOT_CARD_REACTIONS = [
+        "Quacks: '2 AM reporting shows true dedication—I never sleep either!'",
+        "Quacks: 'Moms always audit municipal platforms better than anyone!'",
+        "Quacks: 'Faster than your excuses? Now fix that pothole!'",
+        "Quacks: 'Un-reversed that backwards quote with a single beak-peck!'",
+        "Quacks: 'Even rivals become productive when streets get fixed!'"
+      ];
+
+      function renderFeedbackLedger() {
+        const decoded = RAW_FEEDBACK_LINES.map((line, idx) => {
+          const [roman, unixSecStr, b64Photo, rawComment] = line.split(';');
+          const rating = ROMAN_TO_NUM[roman.trim()] || 3;
+          const unixSec = Number(unixSecStr.trim());
+          const istDate = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            dateStyle: 'medium',
+            timeStyle: 'short'
+          }).format(new Date(unixSec * 1000)) + ' IST';
+
+          let photoUrl = 'https://placehold.co/120x120/EAE2D3/1C1B18?text=CL';
+          try {
+            photoUrl = atob(b64Photo.trim());
+          } catch (e) {}
+
+          // Detect & fix the reversed comment (starts with a period)
+          let comment = rawComment.trim();
+          let wasReversed = false;
+          if (comment.startsWith('.')) {
+            comment = comment.split('').reverse().join('');
+            wasReversed = true;
+          }
+
+          return {
+            rating,
+            roman: roman.trim(),
+            unixSec,
+            istDate,
+            photoUrl,
+            comment,
+            wasReversed,
+            reaction: MASCOT_CARD_REACTIONS[idx % MASCOT_CARD_REACTIONS.length]
+          };
+        }).sort((a, b) => b.unixSec - a.unixSec); // Newest first
+
+        const avg = decoded.reduce((acc, item) => acc + item.rating, 0) / decoded.length;
+        const pct = Math.round((avg / 5) * 100);
+        const fullStars = Math.round(avg);
+        const starsStr = '★'.repeat(fullStars) + '☆'.repeat(5 - fullStars);
+
+        document.getElementById('feedback-avg-numeric').textContent = `${avg.toFixed(1)} / 5.0`;
+        document.getElementById('feedback-avg-bar').style.width = `${pct}%`;
+        document.getElementById('feedback-avg-stars').textContent = starsStr;
+
+        const moodRuleEl = document.getElementById('feedback-mood-rule');
+        if (avg >= 4) {
+          feedbackDefaultMood = 'HAPPY';
+          moodRuleEl.textContent = 'MOOD: HAPPY (≥4)';
+          moodRuleEl.className = 'text-moss font-bold';
+        } else if (avg >= 3) {
+          feedbackDefaultMood = 'NEUTRAL';
+          moodRuleEl.textContent = 'MOOD: NEUTRAL (3–4)';
+          moodRuleEl.className = 'text-brass font-bold';
+        } else {
+          feedbackDefaultMood = 'SAD';
+          moodRuleEl.textContent = 'MOOD: SAD (<3)';
+          moodRuleEl.className = 'text-terracotta font-bold';
+        }
+
+        if (!isTakeoverTrapped) {
+          setMascotMood(feedbackDefaultMood);
+        }
+
+        const grid = document.getElementById('feedback-cards-grid');
+        grid.innerHTML = decoded.map(item => {
+          const stars = '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating);
+          return `
+            <article class="mascot-watch-img editorial-surface rounded-2xl p-5 flex flex-col justify-between gap-4" data-img-label="Decoded Resident Review">
+              <div class="space-y-3">
+                <div class="flex items-center gap-3.5">
+                  <img
+                    src="${item.photoUrl}"
+                    alt="Resident profile"
+                    onerror="this.src='https://placehold.co/120x120/EAE2D3/1C1B18?text=CL'"
+                    class="w-12 h-12 rounded-full object-cover border-2 border-brass shrink-0 bg-beige-card"
+                  />
+                  <div>
+                    <div class="font-mono text-sm font-bold text-brass tracking-wider">${stars} <span class="text-xs text-ink-secondary">(${item.roman})</span></div>
+                    <div class="font-mono text-[11px] text-ink-secondary">${item.istDate}</div>
+                  </div>
+                </div>
+
+                <p class="text-sm text-ink-primary leading-relaxed font-medium">
+                  “${item.comment}”
+                  ${item.wasReversed ? '<span class="ml-1 font-mono text-[10px] px-1.5 py-0.5 rounded bg-brass-soft text-ink-primary">UN-REVERSED</span>' : ''}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t brass-hairline font-mono text-[11px] text-terracotta font-semibold">
+                ${item.reaction}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+      renderFeedbackLedger();
+
+      // -----------------------------------------------------------------------
+      // 8. DROP 6: HOSTILE TAKEOVER + REVERSE RESCUE
+      // -----------------------------------------------------------------------
+      const takeoverBanner = document.getElementById('takeover-rival-banner');
+      const rescueCodeInput = document.getElementById('rescue-code-input');
+
+      function initiateHostileTakeover() {
+        if (isTakeoverTrapped) return;
+        isTakeoverTrapped = true;
+
+        document.body.classList.remove('takeover-restoring');
+        document.body.classList.add('takeover-active', 'takeover-trapped');
+        takeoverBanner.classList.remove('hidden');
+
+        setMascotMood('SCARED');
+        quacksSpeak('scaredTrapped', 'TAKEOVER!', true, 'SCARED');
+      }
+
+      function rescueFromTakeover() {
+        if (!isTakeoverTrapped) return;
+        isTakeoverTrapped = false;
+
+        document.body.classList.remove('takeover-active', 'takeover-trapped');
+        document.body.classList.add('takeover-restoring');
+        takeoverBanner.classList.add('hidden');
+        rescueCodeInput.value = '';
+
+        setMascotMood('HAPPY');
+        quacksSpeak('rescuedCompliment', 'RESCUED!', true, 'HAPPY');
+
+        setTimeout(() => {
+          document.body.classList.remove('takeover-restoring');
+        }, 1500);
+      }
+
+      // Auto-trigger between 30s and 60s after load
+      const autoTakeoverDelayMs = (30 + Math.random() * 30) * 1000;
+      setTimeout(initiateHostileTakeover, autoTakeoverDelayMs);
+
+      // Demo button so judges can test immediately
+      document.getElementById('demo-takeover-btn').addEventListener('click', initiateHostileTakeover);
+
+      // Rescue trick 1: Secret manhole emblem click
+      document.getElementById('secret-manhole-btn').addEventListener('click', () => {
+        if (isTakeoverTrapped) rescueFromTakeover();
+      });
+
+      // Rescue trick 2: Typing QUACKFREE
+      function checkRescueWord() {
+        if (rescueCodeInput.value.trim().toUpperCase() === 'QUACKFREE') {
+          rescueFromTakeover();
+        }
+      }
+      rescueCodeInput.addEventListener('input', checkRescueWord);
+      document.getElementById('rescue-submit-btn').addEventListener('click', checkRescueWord);
+
+      // Rescue trick 3: Ctrl+Shift+R key combo
+      window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'r' && isTakeoverTrapped) {
+          e.preventDefault();
+          rescueFromTakeover();
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // 9. DROP 7: THE BOUNCER (CIVIC RIDDLE GATE + 3 STRIKES = 15s LOCKOUT)
+      // -----------------------------------------------------------------------
+      const BOUNCER_RIDDLES = [
+        {
+          q: '"I have teeth made of asphalt, swallow tires whole on rainy nights, and wait to be reported on CivicLedger. What am I?"',
+          answers: ['pothole', 'a pothole', 'crater'],
+          hint: 'Clue: A bumpy hole in the road!'
+        },
+        {
+          q: '"I stand tall on street corners, cast light at night, and make Sir Quacks-a-Lot sigh when I flicker out. What am I?"',
+          answers: ['streetlight', 'a streetlight', 'street lamp', 'lamp', 'lamppost'],
+          hint: 'Clue: Found along sidewalks after sunset!'
+        }
+      ];
+
+      let activeRiddleIdx = 0;
+      let bouncerWrongCount = 0;
+      let bouncerLockInterval = null;
+
+      const bouncerOverlay = document.getElementById('bouncer-gate-overlay');
+      const bouncerInput = document.getElementById('bouncer-input');
+      const bouncerFeedbackText = document.getElementById('bouncer-feedback-text');
+      const bouncerLockTimerEl = document.getElementById('bouncer-lockout-timer');
+      const bouncerStrikesBadge = document.getElementById('bouncer-strikes-badge');
+      const bouncerSubmitBtn = document.getElementById('bouncer-submit-btn');
+
+      const BOUNCER_REJECT_LINES = [
+        "Wrong! Even a sleepwalking pigeon knows that isn't the answer.",
+        "Denied! Did Chadwick Ledgerbot send you to guess randomly?",
+        "Nope! Polish your civic wits and try that answer again.",
+        "Rejected! My monocle just fell off from that guess."
+      ];
+
+      function openBouncerGate() {
+        clearInterval(bouncerLockInterval);
+        bouncerWrongCount = 0;
+        bouncerStrikesBadge.textContent = 'STRIKES: 0 / 3';
+        bouncerLockTimerEl.textContent = '';
+        bouncerInput.disabled = false;
+        bouncerSubmitBtn.disabled = false;
+        bouncerInput.value = '';
+        document.getElementById('bouncer-riddle-question').textContent = BOUNCER_RIDDLES[activeRiddleIdx].q;
+        bouncerFeedbackText.textContent = 'State your answer to enter CivicLedger.';
+        bouncerOverlay.classList.remove('hidden');
+        setTimeout(() => bouncerInput.focus(), 60);
+      }
+
+      document.getElementById('reopen-bouncer-btn').addEventListener('click', () => {
+        activeRiddleIdx = (activeRiddleIdx + 1) % BOUNCER_RIDDLES.length;
+        openBouncerGate();
+      });
+
+      document.getElementById('bouncer-hint-btn').addEventListener('click', () => {
+        bouncerFeedbackText.textContent = BOUNCER_RIDDLES[activeRiddleIdx].hint;
+      });
+
+      document.getElementById('bouncer-answer-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (bouncerInput.disabled) return;
+
+        const guess = bouncerInput.value.trim().toLowerCase();
+        const valid = BOUNCER_RIDDLES[activeRiddleIdx].answers.includes(guess);
+
+        if (valid) {
+          clearInterval(bouncerLockInterval);
+          bouncerOverlay.classList.add('hidden');
+          setMascotMood('HAPPY');
+          quacksSpeak('click', 'WELCOME', true, 'HAPPY', 'Spot on! Step inside CivicLedger and report every pothole in sight!');
+        } else {
+          bouncerWrongCount++;
+          bouncerStrikesBadge.textContent = `STRIKES: ${bouncerWrongCount} / 3`;
+          const roastLine = BOUNCER_REJECT_LINES[(bouncerWrongCount - 1) % BOUNCER_REJECT_LINES.length];
+
+          if (bouncerWrongCount >= 3) {
+            bouncerInput.disabled = true;
+            bouncerSubmitBtn.disabled = true;
+            let lockSecs = 15;
+            bouncerFeedbackText.textContent = '3 wrong answers! Gate bolted for 15 seconds.';
+            bouncerLockTimerEl.textContent = `${lockSecs}s`;
+
+            clearInterval(bouncerLockInterval);
+            bouncerLockInterval = setInterval(() => {
+              lockSecs--;
+              bouncerLockTimerEl.textContent = `${lockSecs}s`;
+              if (lockSecs <= 0) {
+                clearInterval(bouncerLockInterval);
+                bouncerWrongCount = 0;
+                bouncerStrikesBadge.textContent = 'STRIKES: 0 / 3';
+                bouncerLockTimerEl.textContent = '';
+                bouncerInput.disabled = false;
+                bouncerSubmitBtn.disabled = false;
+                bouncerInput.value = '';
+                bouncerFeedbackText.textContent = 'Lockout lifted! Try once more, citizen.';
+              }
+            }, 1000);
+          } else {
+            bouncerFeedbackText.textContent = roastLine;
+          }
+        }
+      });
+
+      // Show Bouncer gate at startup
+      openBouncerGate();
+
+      // -----------------------------------------------------------------------
+      // 10. RADAR & ISSUE BOARD RENDERING
+      // -----------------------------------------------------------------------
+      const svgPinsLayer = document.getElementById('svg-pins-layer');
+      const issuesGrid = document.getElementById('issues-grid');
+
+      function statusBadgeClass(st) {
+        if (st === 'Fixed') return 'bg-moss-soft text-moss border-moss/30';
+        if (st === 'In Progress') return 'bg-ochre-soft text-ink-primary border-ochre/40';
+        if (st === 'Verified') return 'bg-brass-soft text-ink-primary border-brass/40';
+        return 'bg-terracotta-soft text-terracotta-dark border-terracotta/30';
+      }
+
+      function pinColor(st) {
+        if (st === 'Fixed') return '#2D5A43';
+        if (st === 'In Progress') return '#C98218';
+        return '#C84B31';
+      }
+
+      function refreshAllViews() {
+        const openCount = civicIssues.filter(i => i.status !== 'Fixed').length;
+        const fixedCount = civicIssues.filter(i => i.status === 'Fixed').length;
+        const avgSev = (civicIssues.reduce((s, i) => s + i.severity, 0) / Math.max(1, civicIssues.length)).toFixed(1);
+
+        document.getElementById('hero-stat-open').textContent = String(openCount).padStart(2, '0');
+        document.getElementById('hero-stat-fixed').textContent = String(fixedCount).padStart(2, '0');
+        document.getElementById('hero-stat-sev').textContent = avgSev;
+
+        svgPinsLayer.innerHTML = '';
+        civicIssues.forEach(item => {
+          const selected = item.id === selectedRadarPinId;
+          const color = pinColor(item.status);
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('transform', `translate(${item.coords.x}, ${item.coords.y})`);
+          g.style.cursor = 'pointer';
+
+          if (selected || item.status !== 'Fixed') {
+            const ping = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            ping.setAttribute('r', selected ? '16' : '11');
+            ping.setAttribute('fill', 'none');
+            ping.setAttribute('stroke', color);
+            ping.setAttribute('stroke-width', '1.5');
+            ping.classList.add('radar-ping');
+            g.appendChild(ping);
+          }
+
+          const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          dot.setAttribute('r', selected ? '12' : '9.5');
+          dot.setAttribute('fill', color);
+          dot.setAttribute('stroke', '#1C1B18');
+          dot.setAttribute('stroke-width', '1.8');
+          g.appendChild(dot);
+
+          const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          txt.setAttribute('y', '3.5');
+          txt.setAttribute('text-anchor', 'middle');
+          txt.setAttribute('font-family', 'JetBrains Mono, monospace');
+          txt.setAttribute('font-size', '8.5');
+          txt.setAttribute('font-weight', '700');
+          txt.setAttribute('fill', '#FAF7F2');
+          txt.textContent = item.votes;
+          g.appendChild(txt);
+
+          g.addEventListener('click', () => {
+            selectedRadarPinId = item.id;
+            refreshAllViews();
+          });
+
+          svgPinsLayer.appendChild(g);
+        });
+
+        const active = civicIssues.find(i => i.id === selectedRadarPinId) || civicIssues[0];
+        if (active) {
+          document.getElementById('radar-pin-id').textContent = active.id;
+          const stEl = document.getElementById('radar-pin-status');
+          stEl.textContent = active.status.toUpperCase();
+          stEl.className = `font-mono text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusBadgeClass(active.status)}`;
+          document.getElementById('radar-pin-title').textContent = active.title;
+          document.getElementById('radar-pin-meta').textContent = `📍 ${active.location} • Severity ${active.severity}/5`;
+          document.getElementById('radar-pin-votes').textContent = active.votes;
+        }
+
+        const q = document.getElementById('ledger-search').value.trim().toLowerCase();
+        const cat = document.getElementById('filter-category').value;
+        const st = document.getElementById('filter-status').value;
+
+        const filtered = civicIssues.filter(i => {
+          const okC = cat === 'ALL' || i.type === cat;
+          const okS = st === 'ALL' || i.status === st;
+          const okQ = !q || i.title.toLowerCase().includes(q) || i.location.toLowerCase().includes(q) || i.id.toLowerCase().includes(q);
+          return okC && okS && okQ;
+        });
+
+        issuesGrid.innerHTML = filtered.map(item => {
+          const idx = STATUS_STAGES.indexOf(item.status);
+          const steps = STATUS_STAGES.map((stage, i) => {
+            const reached = i <= idx;
+            return `
+              <div class="flex-1 flex flex-col items-center text-center">
+                <div class="w-3 h-3 rounded-full border-2 ${reached ? 'bg-terracotta border-terracotta' : 'bg-beige-card border-beige-border'} mb-1"></div>
+                <span class="font-mono text-[10px] ${reached ? 'text-ink-primary font-bold' : 'text-ink-muted'}">${stage}</span>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <article class="mascot-watch-img editorial-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4" data-img-label="Issue Card">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-beige-card border border-beige-border text-ink-primary">${item.id} • ${item.type}</span>
+                  <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full border ${statusBadgeClass(item.status)}">${item.status.toUpperCase()}</span>
+                </div>
+                <h3 class="font-serif text-xl font-semibold text-ink-primary">${item.title}</h3>
+                <p class="font-mono text-xs text-ink-secondary">📍 ${item.location} • Severity: <strong class="text-terracotta">${item.severity}/5</strong></p>
+              </div>
+
+              <div class="space-y-3 pt-3 border-t brass-hairline">
+                <div class="bg-beige-base rounded-xl p-3 border border-beige-border flex items-center justify-between gap-1">${steps}</div>
+                <div class="flex items-center justify-between gap-2">
+                  <button type="button" data-act="upvote" data-id="${item.id}" class="px-3.5 py-2 rounded-xl border font-mono text-xs font-bold ${item.upvoted ? 'bg-terracotta text-beige-elevated border-terracotta' : 'bg-beige-card hover:bg-beige-dark text-ink-primary border-beige-border'}">
+                    ▲ Upvote (${item.votes})
+                  </button>
+                  <button type="button" data-act="advance" data-id="${item.id}" class="px-3.5 py-2 rounded-xl bg-ink-primary hover:bg-moss text-beige-elevated font-mono text-xs font-semibold">
+                    Status: ${item.status} →
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      issuesGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const item = civicIssues.find(i => i.id === btn.dataset.id);
+        if (!item) return;
+
+        if (btn.dataset.act === 'upvote') {
+          item.upvoted = !item.upvoted;
+          item.votes += item.upvoted ? 1 : -1;
+          if (item.votes >= 15 && item.status === 'Reported') item.status = 'Verified';
+        } else if (btn.dataset.act === 'advance') {
+          item.status = STATUS_STAGES[(STATUS_STAGES.indexOf(item.status) + 1) % STATUS_STAGES.length];
+        }
+        refreshAllViews();
+      });
+
+      document.getElementById('radar-upvote-btn').addEventListener('click', () => {
+        const item = civicIssues.find(i => i.id === selectedRadarPinId);
+        if (!item) return;
+        item.upvoted = !item.upvoted;
+        item.votes += item.upvoted ? 1 : -1;
+        refreshAllViews();
+      });
+
+      document.getElementById('radar-advance-btn').addEventListener('click', () => {
+        const item = civicIssues.find(i => i.id === selectedRadarPinId);
+        if (!item) return;
+        item.status = STATUS_STAGES[(STATUS_STAGES.indexOf(item.status) + 1) % STATUS_STAGES.length];
+        refreshAllViews();
+      });
+
+      document.getElementById('copy-seal-btn').addEventListener('click', () => {
+        const el = document.getElementById('docket-seal-code');
+        const range = document.createRange();
+        range.selectNode(el);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        try { document.execCommand('copy'); } catch (e) {}
+        window.getSelection().removeAllRanges();
+      });
+
+      ['ledger-search', 'filter-category', 'filter-status'].forEach(id => {
+        document.getElementById(id).addEventListener('input', refreshAllViews);
+        document.getElementById(id).addEventListener('change', refreshAllViews);
+      });
+
+      setInterval(() => {
+        const now = new Date();
+        document.getElementById('live-ledger-clock').textContent =
+          `DISPATCH ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+      }, 1000);
+
+      refreshAllViews();
+    })();
+  </script>
+</body>
+</html>
